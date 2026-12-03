@@ -1,0 +1,82 @@
+/* ============================================================
+   FILE NÀY DO: LEADER (giao diện cả điện thoại và máy tính)
+   Viết mobile-first: mặc định là điện thoại, màn hình lớn dùng
+   @media (min-width: 768px) ở cuối file.
+   ============================================================ */
+
+:root {
+  /* TODO (Leader): chọn màu và font riêng cho MoodMirror */
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --accent: #3b6cf6;
+  --border: #d9d9d9;
+
+  /* Màu từng biểu cảm, ui.js dùng cho thanh % */
+  --c-vui: #f5b301;
+  --c-buon: #4a7fd4;
+  --c-tuc-gian: #d94a3d;
+  --c-binh-thuong: #8a8f98;
+  --c-that-vong: #8b6bb8;
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+main, .site-header, footer {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+section { padding: 24px 0; }
+
+img, video, canvas { max-width: 100%; height: auto; }
+
+/* ---------- Nút Bắt đầu ---------- */
+#start-btn {
+  width: 100%;
+  min-height: 56px;
+  font-size: 1.25rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ---------- Khung camera (app.js đổ canvas vào đây) ---------- */
+#camera-box {
+  width: 100%;
+  max-width: 400px;
+  margin: 16px auto;
+}
+
+/* ---------- Kết quả (ui.js đổ nội dung) ---------- */
+#result { text-align: center; }
+#result-emoji { font-size: 4rem; }
+#result-label { font-size: 2rem; font-weight: 700; }
+
+/* ---------- Thanh % (ui.js tạo .bar-row) ---------- */
+.bar-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.bar-name { width: 7rem; flex-shrink: 0; }
+.bar-track { flex: 1; height: 14px; background: #eee; border-radius: 7px; overflow: hidden; }
+.bar-fill { height: 100%; width: 0; }
+.bar-value { width: 3rem; text-align: right; }
+
+/* ---------- Game (Người 4 thêm style cho .game-* ở đây, báo Leader) ---------- */
+
+/* ---------- Màn hình lớn ---------- */
+@media (min-width: 768px) {
+  /* TODO (Leader): bố cục cho máy tính */
+}

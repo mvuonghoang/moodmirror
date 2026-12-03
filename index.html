@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoodMirror - AI nhận diện biểu cảm gương mặt</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       FILE NÀY DO: LEADER
+       Người khác KHÔNG sửa cấu trúc và id ở đây.
+       Cần thêm/đổi id thì báo Leader.
+       ============================================================ -->
+
+  <header class="site-header">
+    <h1>MoodMirror</h1>
+    <nav>
+      <a href="#gioi-thieu">Giới thiệu</a>
+      <a href="#dung-thu">Dùng thử</a>
+      <a href="#huong-dan">Hướng dẫn</a>
+      <a href="#ai-sai">AI sai khi nào?</a>
+      <a href="#thanh-vien">Thành viên</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- PHẦN 1: GIỚI THIỆU (Leader viết nội dung) -->
+    <section id="gioi-thieu">
+      <h2>Giới thiệu</h2>
+      <!-- TODO (Leader): tên AI, làm được việc gì, dành cho ai -->
+    </section>
+
+    <!-- PHẦN 2: KHUNG DÙNG THỬ
+         app.js (Người 2) đổ camera vào #camera-box
+         ui.js (Leader) đổ kết quả vào #result-label, #result-emoji, #bars -->
+    <section id="dung-thu">
+      <h2>Dùng thử</h2>
+
+      <button id="start-btn" type="button">Bắt đầu</button>
+      <p id="status-msg" role="status"></p>
+
+      <div id="camera-box"></div>
+
+      <div id="result">
+        <div id="result-emoji" aria-hidden="true"></div>
+        <div id="result-label"></div>
+      </div>
+
+      <div id="bars"></div>
+    </section>
+
+    <!-- PHẦN 2b: GAME (Người 4 đổ nội dung vào #game-area qua game.js) -->
+    <section id="game-section">
+      <h2>Làm mặt theo đề</h2>
+      <div id="game-area"></div>
+    </section>
+
+    <!-- PHẦN 3: HƯỚNG DẪN DÙNG (Leader viết nội dung) -->
+    <section id="huong-dan">
+      <h2>Hướng dẫn dùng</h2>
+      <!-- TODO (Leader): đưa mặt thế nào, cách một cánh tay, đủ sáng, mẹo.
+           Có ghi chú quyền riêng tư: ảnh chỉ xử lý trong trình duyệt, không gửi đi đâu. -->
+    </section>
+
+    <!-- PHẦN 4: AI SAI KHI NÀO? (Người 3 gửi nội dung, Leader gắn vào) -->
+    <section id="ai-sai">
+      <h2>AI sai khi nào?</h2>
+      <!-- TODO: ít nhất 3 trường hợp thật, mỗi trường hợp gồm: ảnh chụp màn hình, mô tả, lý do đoán -->
+      <ul id="ai-sai-list"></ul>
+    </section>
+
+    <!-- PHẦN 5: THÀNH VIÊN (Leader) -->
+    <section id="thanh-vien">
+      <h2>Thành viên nhóm</h2>
+      <!-- TODO (Leader): tên + vai trò từng người -->
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Đồ án 2 - CSC00004 Nhập môn Công nghệ Thông tin</p>
+  </footer>
+
+  <!-- Thư viện Teachable Machine (không sửa) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+
+  <!-- Thứ tự nạp: app.js trước, rồi ui.js, game.js -->
+  <script src="app.js"></script>
+  <script src="ui.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
