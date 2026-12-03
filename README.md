@@ -49,16 +49,25 @@ Nội dung "AI sai khi nào?" do Người 3 soạn và gửi Leader gắn vào `
 ## Quy trình branch và Pull Request
 
 ### Tên branch
-
-Mỗi người một branch gốc, đặt theo mẫu `<người>/<việc>`:
-
-| Người | Ví dụ tên branch |
+ 
+Cách đặt tên branch: **`tên-thành-viên/việc`**
+ 
+- `tên-thành-viên`: tên của bạn, viết thường, không dấu (ví dụ `an`, `binh`).
+- `việc`: việc bạn đang làm, viết thường, không dấu, nối bằng dấu gạch ngang.
+- Không dùng khoảng trắng hay ký tự đặc biệt.
+ 
+Ví dụ (thay bằng tên thật của từng người):
+ 
+| Việc | Ví dụ tên branch |
 |---|---|
-| Leader | `leader/ui`, `leader/noi-dung` |
-| Người 2 | `nguoi2/app`, `nguoi2/model-v2` |
-| Người 3 | `nguoi3/ai-sai` |
-| Người 4 | `nguoi4/game`, `nguoi4/readme` |
-
+| Làm giao diện | `an/ui` |
+| Viết nội dung các phần | `an/noi-dung` |
+| Viết lõi AI | `binh/app` |
+| Cập nhật model bản 2 | `binh/model-v2` |
+| Soạn nội dung "AI sai khi nào?" | `chi/ai-sai` |
+| Viết game | `dung/game` |
+| Viết README | `dung/readme` |
+ 
 Làm xong một việc, merge xong thì tạo branch mới cho việc tiếp theo.
 
 ### Các bước
