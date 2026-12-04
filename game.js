@@ -41,7 +41,7 @@ window.addEventListener("mm:prediction", (e) => {
 
 elBtn.addEventListener("click", () => {
   if (!window.MoodMirror.latest) {
-    elTarget.textContent = "Hãy bấm Bắt đầu ở phần Dùng thử để bật camera trước.";
+    elTarget.textContent = "Bấm Bắt đầu để bật camera trước.";
     return;
   }
   score = 0;
@@ -52,7 +52,7 @@ function nextRound() {
   playing = true;
   target = GAME_CLASSES[Math.floor(Math.random() * GAME_CLASSES.length)];
   timeLeft = GAME_SECONDS;
-  elTarget.textContent = "Làm mặt: " + target;
+  elTarget.textContent = "Hãy làm mặt: " + target;
   elScore.textContent = "Điểm: " + score;
   elBtn.disabled = true;
 
