@@ -41,7 +41,7 @@ window.addEventListener("mm:prediction", (e) => {
 
 elBtn.addEventListener("click", () => {
   if (!window.MoodMirror.latest) {
-    elTarget.textContent = "Hãy bấm Bắt đầu ở phần Dùng thử để bật camera trước.";
+    elTarget.textContent = "Hãy bấm Bắt đầu ở phần Trải nghiệm để bật camera trước.";
     return;
   }
   score = 0;
