@@ -6,11 +6,11 @@
 // Tên lớp phải KHỚP CHÍNH XÁC với tên lớp trong Teachable Machine.
 // Nếu Người 2 đổi tên lớp thì sửa ở đây.
 const CLASS_STYLE = {
-  "Vui":         { emoji: "😀", color: "var(--c-vui)" },
-  "Buồn":        { emoji: "😢", color: "var(--c-buon)" },
-  "Tức giận":    { emoji: "😠", color: "var(--c-tuc-gian)" },
+  "Vui vẻ":      { emoji: "😄", color: "var(--c-vui-ve)" },
+  "Ngạc nhiên":  { emoji: "😲", color: "var(--c-ngac-nhien)" },
   "Bình thường": { emoji: "😐", color: "var(--c-binh-thuong)" },
-  "Thất vọng":   { emoji: "😞", color: "var(--c-that-vong)" },
+  "Buồn ngủ":    { emoji: "😴", color: "var(--c-buon-ngu)" },
+  "Tức giận":    { emoji: "😠", color: "var(--c-tuc-gian)" },
 };
 
 const elStart = document.getElementById("start-btn");

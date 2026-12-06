@@ -5,33 +5,38 @@
    ============================================================ */
 
 :root {
-  /* TODO (Leader): chọn màu và font riêng cho MoodMirror */
-  --bg: #ffffff;
-  --text: #1a1a1a;
-  --accent: #3b6cf6;
-  --border: #d9d9d9;
+  /* Bảng màu "vũ trụ": nền đen, chữ trắng ánh sao, vàng ấm của dải ngân hà */
+  --space: #000;
+  --ink: #f2f0ea;
+  --muted: #9a9aa3;
+  --gold: #e8b86a;
+  --line: rgba(255, 255, 255, .09);
 
-  /* Màu từng biểu cảm, ui.js dùng cho thanh % */
-  --c-vui: #f5b301;
-  --c-buon: #4a7fd4;
-  --c-tuc-gian: #d94a3d;
-  --c-binh-thuong: #8a8f98;
-  --c-that-vong: #8b6bb8;
+  /* Màu từng biểu cảm, ui.js dùng cho thanh %.
+     Tên khớp 5 lớp trong Teachable Machine. */
+  --c-vui-ve: #e8b86a;
+  --c-ngac-nhien: #f2f0ea;
+  --c-binh-thuong: #8a8f9c;
+  --c-buon-ngu: #7d8fc9;
+  --c-tuc-gian: #d9735f;
 
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font: "Be Vietnam Pro", system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
 
-html { font-size: 16px; }
+/* 18px thay vì 16px: chữ toàn trang lớn hơn một chút */
+html { font-size: 112.5%; }
 
 body {
   margin: 0;
   font-family: var(--font);
-  color: var(--text);
-  background: var(--bg);
+  color: var(--ink);
+  background: var(--space);
   line-height: 1.6;
 }
+
+a { color: var(--gold); }
 
 main, .site-header, footer {
   max-width: 720px;
@@ -50,8 +55,9 @@ img, video, canvas { max-width: 100%; height: auto; }
   font-size: 1.25rem;
   border: 0;
   border-radius: 8px;
-  background: var(--accent);
-  color: #fff;
+  background: var(--ink);
+  color: #000;
+  font-family: inherit;
   cursor: pointer;
 }
 
@@ -70,9 +76,14 @@ img, video, canvas { max-width: 100%; height: auto; }
 /* ---------- Thanh % (ui.js tạo .bar-row) ---------- */
 .bar-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
 .bar-name { width: 7rem; flex-shrink: 0; }
-.bar-track { flex: 1; height: 14px; background: #eee; border-radius: 7px; overflow: hidden; }
-.bar-fill { height: 100%; width: 0; }
-.bar-value { width: 3rem; text-align: right; }
+.bar-track { flex: 1; height: 6px; background: rgba(255, 255, 255, .08); border-radius: 3px; overflow: hidden; }
+/* display:block: .bar-fill là <span> (inline) nên trước đây width/height không có tác dụng, thanh không hiện */
+.bar-fill { display: block; height: 100%; width: 0; border-radius: 3px; }
+.bar-value { width: 3rem; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- Logo trên navbar ---------- */
+.brand { display: block; line-height: 0; }
+.brand img { display: block; height: 40px; width: auto; }
 
 /* ---------- Game (Người 4 thêm style cho .game-* ở đây, báo Leader) ---------- */
 
