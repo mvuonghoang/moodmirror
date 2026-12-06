@@ -142,7 +142,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   document.documentElement.classList.add("js-rv");
   let pending = [];
   document.querySelectorAll("main section").forEach((sec) => {
-    const items = sec.querySelectorAll(":scope > h2, :scope > p, .intro .y, .steps li, .steps h3, .steps p, .note, #camera-box, .demo-side, #game-area");
+    const items = sec.querySelectorAll(":scope > h2, :scope > p, .intro .y, .team h3, .team p, .steps li, .steps h3, .steps p, .note, #camera-box, .demo-side, #game-area");
     let i = 0;
     items.forEach((el) => {
       // <li> chỉ điều khiển số 01-02-03 và đường nối, chữ bên trong tự có hiệu ứng riêng

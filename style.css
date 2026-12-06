@@ -224,6 +224,13 @@ main section > .subhead { margin: -6px 0 14px; color: var(--gold); font-weight: 
 .note strong { color: var(--ink); font-weight: 600; }
 .note.privacy { border-left-color: var(--gold); }
 
+/* ---------- Đội ngũ: 4 thành viên, chỉ chữ (điện thoại: xếp dọc; máy tính: 2 rồi 4 cột) ---------- */
+.team { list-style: none; display: grid; gap: 26px; margin: 6px 0 0; padding: 0; }
+/* họ tên luôn nằm trên một hàng; màn rất hẹp thì tên tự co (tên dài nhất ~12.6 lần cỡ chữ) */
+.team h3 { margin: 0 0 2px; font-size: min(1.05em, calc((100vw - 40px) / 12.6)); font-weight: 700; color: var(--ink); line-height: 1.35; white-space: nowrap; }
+.team p { margin: 0; font-size: 1rem; color: #c9c8cf; line-height: 1.7; }
+.team .role { margin: 0 0 6px; font-size: .92em; color: var(--gold); font-weight: 500; line-height: 1.6; }
+
 /* ---------- Trải nghiệm ---------- */
 #start-btn {
   width: 100%; min-height: 56px;
@@ -346,6 +353,17 @@ main section > .subhead { margin: -6px 0 14px; color: var(--gold); font-weight: 
   #dung-thu { margin-inline: calc(50% - min(50vw - 24px, 640px)); }
   .demo-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 40px; align-items: center; }
   #camera-box { margin: 0; }
+}
+
+@media (min-width: 768px) {
+  .team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 40px; }
+  .team h3 { font-size: 1.05em; }
+  .team p:not(.role) { font-size: inherit; }
+}
+/* Từ 1280px: 4 cột, cả mục Đội ngũ rộng ra (tối đa 1200px) để tiêu đề thẳng hàng với 4 cột */
+@media (min-width: 1280px) {
+  .team { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  #thanh-vien { margin-inline: calc(50% - min(50vw - 24px, 600px)); }
 }
 
 /* Navbar đủ chỗ cho 6 mục từ 1024px; nhỏ hơn thì dùng nút 3 gạch */
