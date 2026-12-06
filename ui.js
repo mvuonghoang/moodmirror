@@ -6,11 +6,11 @@
 // Tên lớp phải KHỚP CHÍNH XÁC với tên lớp trong Teachable Machine.
 // Nếu Người 2 đổi tên lớp thì sửa ở đây.
 const CLASS_STYLE = {
-  "Vui":         { emoji: "😀", color: "var(--c-vui)" },
-  "Buồn":        { emoji: "😢", color: "var(--c-buon)" },
-  "Tức giận":    { emoji: "😠", color: "var(--c-tuc-gian)" },
+  "Vui vẻ":      { emoji: "😄", color: "var(--c-vui-ve)" },
+  "Ngạc nhiên":  { emoji: "😲", color: "var(--c-ngac-nhien)" },
   "Bình thường": { emoji: "😐", color: "var(--c-binh-thuong)" },
-  "Thất vọng":   { emoji: "😞", color: "var(--c-that-vong)" },
+  "Buồn ngủ":    { emoji: "😴", color: "var(--c-buon-ngu)" },
+  "Tức giận":    { emoji: "😠", color: "var(--c-tuc-gian)" },
 };
 
 const elStart = document.getElementById("start-btn");
@@ -25,20 +25,30 @@ elStart.addEventListener("click", () => {
   window.MoodMirror.start();
 });
 
+const elCamera = document.getElementById("camera-box");
+
 window.addEventListener("mm:loading", () => {
   elStart.disabled = true;
-  elStatus.textContent = "Đang tải AI và bật camera...";
+  elStart.textContent = "Đang tải...";
+  elStart.setAttribute("aria-busy", "true");
+  elCamera.classList.add("is-loading"); // khung camera hiện vòng xoay cho tới khi có hình
+  elStatus.textContent = "Đang tải AI và bật camera. Trình duyệt sẽ hỏi quyền dùng camera, hãy bấm Cho phép.";
 });
 
 window.addEventListener("mm:ready", () => {
   elStart.style.display = "none";
+  elStart.removeAttribute("aria-busy");
+  elCamera.classList.remove("is-loading");
   elStatus.textContent = "";
 });
 
 window.addEventListener("mm:error", (e) => {
   elStart.disabled = false;
+  elStart.textContent = "Thử lại";
+  elStart.removeAttribute("aria-busy");
+  elCamera.classList.remove("is-loading");
   const messages = {
-    "camera-denied": "Bạn chưa cho phép dùng camera. Hãy bật quyền camera cho trang này rồi bấm Bắt đầu lại.",
+    "camera-denied": "Bạn chưa cho phép dùng camera. Hãy bật quyền camera cho trang này rồi bấm Thử lại.",
     "model-failed": "Không tải được AI. Hãy kiểm tra mạng rồi thử lại.",
     "unknown": "Không bật được camera. Hãy thử trình duyệt khác hoặc tải lại trang.",
   };
@@ -90,4 +100,174 @@ function updateBars(all) {
   }
 }
 
-// TODO (Leader): đổ nội dung "AI sai khi nào?" từ Người 3 vào #ai-sai-list
+// ---------- "AI sai khi nào?" ----------
+// Người 3 (Phong) điền các trường hợp AI đoán sai vào đây, mỗi trường hợp một dòng { ... }.
+// Chỉ ghi chữ, KHÔNG đưa ảnh mặt người lên repo.
+//   tinhHuong: chuyện gì xảy ra khi thử
+//   doan:      AI đoán là gì
+//   thucTe:    biểu cảm thật là gì
+//   lyDo:      vì sao nhóm nghĩ AI đoán sai
+const AI_SAI = [
+  // { tinhHuong: "Phòng tối, chỉ có đèn màn hình", doan: "Buồn ngủ", thucTe: "Bình thường", lyDo: "Thiếu sáng nên mắt trông như đang nhắm" },
+];
+
+function renderAiSai() {
+  const list = document.getElementById("ai-sai-list");
+  list.innerHTML = "";
+  if (!AI_SAI.length) {
+    const li = document.createElement("li");
+    li.className = "ai-sai-empty";
+    li.textContent = "Nhóm đang tổng hợp các trường hợp AI đoán sai khi thử nghiệm, sẽ cập nhật sớm.";
+    list.appendChild(li);
+    return;
+  }
+  for (const c of AI_SAI) {
+    const li = document.createElement("li");
+    li.innerHTML =
+      '<h3></h3>' +
+      '<p class="ai-sai-guess">AI đoán <strong class="doan"></strong>, thực tế là <strong class="thuc-te"></strong></p>' +
+      '<p class="ai-sai-why"></p>';
+    // dùng textContent để chữ trong dữ liệu không bị hiểu thành HTML
+    li.querySelector("h3").textContent = c.tinhHuong;
+    li.querySelector(".doan").textContent = c.doan;
+    li.querySelector(".thuc-te").textContent = c.thucTe;
+    li.querySelector(".ai-sai-why").textContent = c.lyDo;
+    list.appendChild(li);
+  }
+}
+renderAiSai();
+
+// ---------- Menu trên điện thoại ----------
+// Bấm nút 3 gạch thì cửa sổ bên phải trượt vào; chọn mục, bấm nền tối, bấm X hoặc Esc thì đóng.
+{
+  const header = document.querySelector(".site-header");
+  const btn = header.querySelector(".menu-btn");
+  const nav = header.querySelector("nav");
+  const backdrop = header.querySelector(".nav-backdrop");
+  const mobile = matchMedia("(max-width: 1023px)");
+
+  const setOpen = (open) => {
+    header.classList.toggle("menu-open", open);
+    btn.setAttribute("aria-expanded", open);
+    btn.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu");
+    // khoá cuộn trên <html>, không phải <body>: overflow trên body làm navbar mất sticky
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    if (mobile.matches) nav.inert = !open;
+    if (open) nav.querySelector("a").focus({ preventScroll: true });
+  };
+
+  btn.addEventListener("click", () => setOpen(!header.classList.contains("menu-open")));
+  backdrop.addEventListener("click", () => setOpen(false));
+  nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && header.classList.contains("menu-open")) {
+      setOpen(false);
+      btn.focus();
+    }
+  });
+  mobile.addEventListener("change", () => {
+    setOpen(false);
+    nav.inert = mobile.matches;
+  });
+  nav.inert = mobile.matches;
+}
+
+// ---------- Navbar trong suốt ở đầu trang, có nền khi đã cuộn xuống ----------
+{
+  const header = document.querySelector(".site-header");
+  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 10);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("load", onScroll);
+  onScroll();
+}
+
+// ---------- Chữ hiện ra khi cuộn tới mỗi mục (mỗi phần tử chỉ chạy một lần, lần lượt từ trên xuống) ----------
+// Đo bằng getBoundingClientRect vì IntersectionObserver tính cả clip-path của phần tử đang bị che nên không báo.
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.documentElement.classList.add("js-rv");
+  let pending = [];
+  document.querySelectorAll("main section").forEach((sec) => {
+    const items = sec.querySelectorAll(":scope > h2, :scope > p, .intro .y, .team h3, .team p, .ai-sai-empty, #ai-sai-list h3, #ai-sai-list p, .steps li, .steps h3, .steps p, .note, #camera-box, .demo-side, #game-area");
+    let i = 0;
+    items.forEach((el) => {
+      // <li> chỉ điều khiển số 01-02-03 và đường nối, chữ bên trong tự có hiệu ứng riêng
+      if (el.tagName !== "LI") el.classList.add("rv");
+      el.style.setProperty("--d", (el.tagName === "LI" ? i : i++) * 0.09 + "s");
+      pending.push(el);
+    });
+  });
+
+  let ticking = false;
+  const check = () => {
+    ticking = false;
+    const edge = innerHeight * 0.88;
+    pending = pending.filter((el) => {
+      if (el.getBoundingClientRect().top >= edge) return true;
+      el.classList.add("in");
+      return false;
+    });
+    if (!pending.length) window.removeEventListener("scroll", onScroll);
+  };
+  const onScroll = () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(check); }
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  check();
+  window.addEventListener("transitionend", (e) => {
+    if (e.propertyName === "clip-path" && e.target.classList.contains("in")) e.target.classList.add("done");
+  });
+}
+
+// ---------- Bầu trời sao: vẽ một lần, sao dày hơn dọc theo dải ngân hà ----------
+{
+  const canvas = document.getElementById("sky");
+  const ctx = canvas.getContext("2d");
+  let seed = 7;
+  // số ngẫu nhiên có hạt giống cố định: sao nằm cùng chỗ mỗi lần vẽ lại
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  const draw = () => {
+    const dpr = window.devicePixelRatio || 1;
+    const w = innerWidth, h = innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, w, h);
+    seed = 7;
+
+    const count = Math.round((w * h) / 800);
+    const angle = (-28 * Math.PI) / 180; // cùng góc nghiêng với .milkyway
+    const cx = w / 2, cy = h / 2, diag = Math.hypot(w, h);
+
+    for (let i = 0; i < count; i++) {
+      let x = rnd() * w, y = rnd() * h;
+      if (rnd() < 0.5) { // một nửa số sao nằm dọc dải ngân hà
+        const t = (rnd() - 0.5) * diag;
+        const off = (rnd() + rnd() + rnd() - 1.5) * Math.min(w, h) * 0.16;
+        x = cx + t * Math.cos(angle) - off * Math.sin(angle);
+        y = cy + t * Math.sin(angle) + off * Math.cos(angle);
+      }
+      const r = rnd() < 0.97 ? rnd() * 0.9 + 0.2 : rnd() * 1.1 + 1;
+      const alpha = rnd() * 0.7 + 0.25;
+      const warm = rnd() < 0.15;
+      ctx.fillStyle = warm ? `rgba(255,220,170,${alpha})` : `rgba(235,238,255,${alpha})`;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+      if (r > 1.3) { // sao sáng có quầng
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r * 5);
+        g.addColorStop(0, `rgba(255,240,215,${alpha * 0.35})`);
+        g.addColorStop(1, "rgba(255,240,215,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, y, r * 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  };
+
+  draw();
+  window.addEventListener("resize", draw);
+}
