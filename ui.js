@@ -25,20 +25,30 @@ elStart.addEventListener("click", () => {
   window.MoodMirror.start();
 });
 
+const elCamera = document.getElementById("camera-box");
+
 window.addEventListener("mm:loading", () => {
   elStart.disabled = true;
-  elStatus.textContent = "Đang tải AI và bật camera...";
+  elStart.textContent = "Đang tải...";
+  elStart.setAttribute("aria-busy", "true");
+  elCamera.classList.add("is-loading"); // khung camera hiện vòng xoay cho tới khi có hình
+  elStatus.textContent = "Đang tải AI và bật camera. Trình duyệt sẽ hỏi quyền dùng camera, hãy bấm Cho phép.";
 });
 
 window.addEventListener("mm:ready", () => {
   elStart.style.display = "none";
+  elStart.removeAttribute("aria-busy");
+  elCamera.classList.remove("is-loading");
   elStatus.textContent = "";
 });
 
 window.addEventListener("mm:error", (e) => {
   elStart.disabled = false;
+  elStart.textContent = "Thử lại";
+  elStart.removeAttribute("aria-busy");
+  elCamera.classList.remove("is-loading");
   const messages = {
-    "camera-denied": "Bạn chưa cho phép dùng camera. Hãy bật quyền camera cho trang này rồi bấm Bắt đầu lại.",
+    "camera-denied": "Bạn chưa cho phép dùng camera. Hãy bật quyền camera cho trang này rồi bấm Thử lại.",
     "model-failed": "Không tải được AI. Hãy kiểm tra mạng rồi thử lại.",
     "unknown": "Không bật được camera. Hãy thử trình duyệt khác hoặc tải lại trang.",
   };
@@ -90,7 +100,42 @@ function updateBars(all) {
   }
 }
 
-// TODO (Leader): đổ nội dung "AI sai khi nào?" từ Người 3 vào #ai-sai-list
+// ---------- "AI sai khi nào?" ----------
+// Người 3 (Phong) điền các trường hợp AI đoán sai vào đây, mỗi trường hợp một dòng { ... }.
+// Chỉ ghi chữ, KHÔNG đưa ảnh mặt người lên repo.
+//   tinhHuong: chuyện gì xảy ra khi thử
+//   doan:      AI đoán là gì
+//   thucTe:    biểu cảm thật là gì
+//   lyDo:      vì sao nhóm nghĩ AI đoán sai
+const AI_SAI = [
+  // { tinhHuong: "Phòng tối, chỉ có đèn màn hình", doan: "Buồn ngủ", thucTe: "Bình thường", lyDo: "Thiếu sáng nên mắt trông như đang nhắm" },
+];
+
+function renderAiSai() {
+  const list = document.getElementById("ai-sai-list");
+  list.innerHTML = "";
+  if (!AI_SAI.length) {
+    const li = document.createElement("li");
+    li.className = "ai-sai-empty";
+    li.textContent = "Nhóm đang tổng hợp các trường hợp AI đoán sai khi thử nghiệm, sẽ cập nhật sớm.";
+    list.appendChild(li);
+    return;
+  }
+  for (const c of AI_SAI) {
+    const li = document.createElement("li");
+    li.innerHTML =
+      '<h3></h3>' +
+      '<p class="ai-sai-guess">AI đoán <strong class="doan"></strong>, thực tế là <strong class="thuc-te"></strong></p>' +
+      '<p class="ai-sai-why"></p>';
+    // dùng textContent để chữ trong dữ liệu không bị hiểu thành HTML
+    li.querySelector("h3").textContent = c.tinhHuong;
+    li.querySelector(".doan").textContent = c.doan;
+    li.querySelector(".thuc-te").textContent = c.thucTe;
+    li.querySelector(".ai-sai-why").textContent = c.lyDo;
+    list.appendChild(li);
+  }
+}
+renderAiSai();
 
 // ---------- Menu trên điện thoại ----------
 // Bấm nút 3 gạch thì cửa sổ bên phải trượt vào; chọn mục, bấm nền tối, bấm X hoặc Esc thì đóng.
@@ -142,7 +187,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   document.documentElement.classList.add("js-rv");
   let pending = [];
   document.querySelectorAll("main section").forEach((sec) => {
-    const items = sec.querySelectorAll(":scope > h2, :scope > p, .intro .y, .team h3, .team p, .steps li, .steps h3, .steps p, .note, #camera-box, .demo-side, #game-area");
+    const items = sec.querySelectorAll(":scope > h2, :scope > p, .intro .y, .team h3, .team p, .ai-sai-empty, #ai-sai-list h3, #ai-sai-list p, .steps li, .steps h3, .steps p, .note, #camera-box, .demo-side, #game-area");
     let i = 0;
     items.forEach((el) => {
       // <li> chỉ điều khiển số 01-02-03 và đường nối, chữ bên trong tự có hiệu ứng riêng
