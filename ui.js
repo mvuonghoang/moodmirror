@@ -91,3 +91,100 @@ function updateBars(all) {
 }
 
 // TODO (Leader): đổ nội dung "AI sai khi nào?" từ Người 3 vào #ai-sai-list
+
+// ---------- Menu trên điện thoại ----------
+// Bấm nút 3 gạch thì cửa sổ bên phải trượt vào; chọn mục, bấm nền tối, bấm X hoặc Esc thì đóng.
+{
+  const header = document.querySelector(".site-header");
+  const btn = header.querySelector(".menu-btn");
+  const nav = header.querySelector("nav");
+  const backdrop = header.querySelector(".nav-backdrop");
+  const mobile = matchMedia("(max-width: 767px)");
+
+  const setOpen = (open) => {
+    header.classList.toggle("menu-open", open);
+    btn.setAttribute("aria-expanded", open);
+    btn.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu");
+    // khoá cuộn trên <html>, không phải <body>: overflow trên body làm navbar mất sticky
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    if (mobile.matches) nav.inert = !open;
+    if (open) nav.querySelector("a").focus({ preventScroll: true });
+  };
+
+  btn.addEventListener("click", () => setOpen(!header.classList.contains("menu-open")));
+  backdrop.addEventListener("click", () => setOpen(false));
+  nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && header.classList.contains("menu-open")) {
+      setOpen(false);
+      btn.focus();
+    }
+  });
+  mobile.addEventListener("change", () => {
+    setOpen(false);
+    nav.inert = mobile.matches;
+  });
+  nav.inert = mobile.matches;
+}
+
+// ---------- Navbar trong suốt ở đầu trang, có nền khi đã cuộn xuống ----------
+{
+  const header = document.querySelector(".site-header");
+  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 10);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("load", onScroll);
+  onScroll();
+}
+
+// ---------- Bầu trời sao: vẽ một lần, sao dày hơn dọc theo dải ngân hà ----------
+{
+  const canvas = document.getElementById("sky");
+  const ctx = canvas.getContext("2d");
+  let seed = 7;
+  // số ngẫu nhiên có hạt giống cố định: sao nằm cùng chỗ mỗi lần vẽ lại
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  const draw = () => {
+    const dpr = window.devicePixelRatio || 1;
+    const w = innerWidth, h = innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, w, h);
+    seed = 7;
+
+    const count = Math.round((w * h) / 800);
+    const angle = (-28 * Math.PI) / 180; // cùng góc nghiêng với .milkyway
+    const cx = w / 2, cy = h / 2, diag = Math.hypot(w, h);
+
+    for (let i = 0; i < count; i++) {
+      let x = rnd() * w, y = rnd() * h;
+      if (rnd() < 0.5) { // một nửa số sao nằm dọc dải ngân hà
+        const t = (rnd() - 0.5) * diag;
+        const off = (rnd() + rnd() + rnd() - 1.5) * Math.min(w, h) * 0.16;
+        x = cx + t * Math.cos(angle) - off * Math.sin(angle);
+        y = cy + t * Math.sin(angle) + off * Math.cos(angle);
+      }
+      const r = rnd() < 0.97 ? rnd() * 0.9 + 0.2 : rnd() * 1.1 + 1;
+      const alpha = rnd() * 0.7 + 0.25;
+      const warm = rnd() < 0.15;
+      ctx.fillStyle = warm ? `rgba(255,220,170,${alpha})` : `rgba(235,238,255,${alpha})`;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+      if (r > 1.3) { // sao sáng có quầng
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r * 5);
+        g.addColorStop(0, `rgba(255,240,215,${alpha * 0.35})`);
+        g.addColorStop(1, "rgba(255,240,215,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, y, r * 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  };
+
+  draw();
+  window.addEventListener("resize", draw);
+}
