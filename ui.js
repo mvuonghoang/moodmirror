@@ -99,7 +99,7 @@ function updateBars(all) {
   const btn = header.querySelector(".menu-btn");
   const nav = header.querySelector("nav");
   const backdrop = header.querySelector(".nav-backdrop");
-  const mobile = matchMedia("(max-width: 767px)");
+  const mobile = matchMedia("(max-width: 1023px)");
 
   const setOpen = (open) => {
     header.classList.toggle("menu-open", open);
@@ -134,6 +134,44 @@ function updateBars(all) {
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("load", onScroll);
   onScroll();
+}
+
+// ---------- Chữ hiện ra khi cuộn tới mỗi mục (mỗi phần tử chỉ chạy một lần, lần lượt từ trên xuống) ----------
+// Đo bằng getBoundingClientRect vì IntersectionObserver tính cả clip-path của phần tử đang bị che nên không báo.
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.documentElement.classList.add("js-rv");
+  let pending = [];
+  document.querySelectorAll("main section").forEach((sec) => {
+    const items = sec.querySelectorAll(":scope > h2, :scope > p, .intro .y, .steps li, .steps h3, .steps p, .note, #camera-box, .demo-side, #game-area");
+    let i = 0;
+    items.forEach((el) => {
+      // <li> chỉ điều khiển số 01-02-03 và đường nối, chữ bên trong tự có hiệu ứng riêng
+      if (el.tagName !== "LI") el.classList.add("rv");
+      el.style.setProperty("--d", (el.tagName === "LI" ? i : i++) * 0.09 + "s");
+      pending.push(el);
+    });
+  });
+
+  let ticking = false;
+  const check = () => {
+    ticking = false;
+    const edge = innerHeight * 0.88;
+    pending = pending.filter((el) => {
+      if (el.getBoundingClientRect().top >= edge) return true;
+      el.classList.add("in");
+      return false;
+    });
+    if (!pending.length) window.removeEventListener("scroll", onScroll);
+  };
+  const onScroll = () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(check); }
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  check();
+  window.addEventListener("transitionend", (e) => {
+    if (e.propertyName === "clip-path" && e.target.classList.contains("in")) e.target.classList.add("done");
+  });
 }
 
 // ---------- Bầu trời sao: vẽ một lần, sao dày hơn dọc theo dải ngân hà ----------
