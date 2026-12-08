@@ -9,10 +9,10 @@
    "mm:loading"     {}                       đang tải model/camera
    "mm:ready"       {}                       camera và model sẵn sàng
    "mm:prediction"  {
-       label:       "Vui",                   lớp cao nhất
+       label:       "Vui vẻ",                lớp cao nhất
        probability: 0.93,                    từ 0 đến 1
        confident:   true,                    false nếu dưới CONFIDENCE_THRESHOLD
-       all: [{ className: "Vui", probability: 0.93 }, ...]   cả 5 lớp
+       all: [{ className: "Vui vẻ", probability: 0.93 }, ...]   cả 5 lớp
    }
    "mm:error"       { code, message }        code: "camera-denied" | "model-failed" | "unknown"
 
