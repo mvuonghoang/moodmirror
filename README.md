@@ -1,6 +1,6 @@
 # MoodMirror
 
-AI nhận diện biểu cảm gương mặt: Vui, Buồn, Tức giận, Bình thường, Thất vọng.
+AI nhận diện biểu cảm gương mặt: Vui vẻ, Ngạc nhiên, Bình thường, Buồn ngủ, Tức giận.
 
 Đồ án 2 -Nhập môn Công nghệ Thông tin.
 
@@ -41,7 +41,7 @@ Nội dung "AI sai khi nào?" do Người 3 soạn và gửi Leader gắn vào `
 1. **Không đẩy code trực tiếp lên `main`.** Mỗi người làm trên branch riêng của mình, xong thì mở Pull Request (PR) vào `main`.
 2. Chỉ sửa file của mình. Cần sửa file người khác thì nhắn người đó.
 3. Không đổi `id` trong `index.html`. Cần thêm `id` thì báo Leader.
-4. Tên 5 lớp phải khớp chính xác với Teachable Machine: `Vui`, `Buồn`, `Tức giận`, `Bình thường`, `Thất vọng`.
+4. Dùng thống nhất 5 lớp trong Teachable Machine, giao diện, game và bảng thử, theo thứ tự: `Vui vẻ`, `Ngạc nhiên`, `Bình thường`, `Buồn ngủ`, `Tức giận`. Giữ nguyên chữ hoa, dấu và khoảng trắng trong từng tên lớp.
 5. Mỗi người có ít nhất 2 commit trên branch của mình. Sửa trực tiếp trên web GitHub cũng được tính.
 6. Không đưa ảnh mặt người hoặc thông tin cá nhân lên repo (repo công khai).
 7. Không đổi tên repo sau khi đã in mã QR.
