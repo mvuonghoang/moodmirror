@@ -1,12 +1,16 @@
 # MoodMirror
 
-AI nhận diện biểu cảm gương mặt: Vui, Buồn, Tức giận, Bình thường, Thất vọng.
-
 Đồ án 2 -Nhập môn Công nghệ Thông tin.
 
-**Dùng thử:** https://mvuonghoang.github.io/moodmirror/
-
 <!-- TODO (Người 4): giới thiệu ngắn, cách dùng, công nghệ, thành viên -->
+
+AI sử dụng camera để nhận diện biểu cảm gương mặt theo thời gian thực, hiện tại đã có thể nhận diện được 5 trạng thái: Vui, Buồn, Tức giận, Ngạc nhiên và Bình thường.
+
+Phát triển bởi 4 sinh viên: 
+
+Người dùng chỉ cần cho phép trình duyệt sử dụng camera trên thiết bị, AI sẽ tự động phân tích và dự đoán biểu cảm dựa trên hình ảnh theo thời gian thực, cho phép nó đưa ra kết quả liên tục và nhanh chóng.
+
+**Dùng thử:** https://mvuonghoang.github.io/moodmirror/
 
 ## Công nghệ
 
