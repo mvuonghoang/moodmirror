@@ -12,7 +12,7 @@
      confident   true/false
    ============================================================ */
 
-const GAME_CLASSES = ["Vui", "Buồn", "Tức giận", "Bình thường", "Thất vọng"];
+const GAME_CLASSES = ["Vui", "Buồn", "Tức giận", "Bình thường", "Ngạc nhiên"];
 const GAME_SECONDS = 5;
 
 const gameArea = document.getElementById("game-area");
