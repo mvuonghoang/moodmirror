@@ -49,6 +49,9 @@ window.addEventListener("mm:error", (e) => {
   elCamera.classList.remove("is-loading");
   const messages = {
     "camera-denied": "Bạn chưa cho phép dùng camera. Hãy bật quyền camera cho trang này rồi bấm Thử lại.",
+    "camera-unsupported": "Camera cần chạy trên HTTPS hoặc localhost. Không dùng được khi mở trang bằng file://.",
+    "camera-not-found": "Không tìm thấy camera trên thiết bị.",
+    "camera-busy": "Camera đang được ứng dụng khác sử dụng. Hãy đóng ứng dụng đó rồi thử lại.",
     "model-failed": "Không tải được AI. Hãy kiểm tra mạng rồi thử lại.",
     "unknown": "Không bật được camera. Hãy thử trình duyệt khác hoặc tải lại trang.",
   };

@@ -21,7 +21,7 @@
 
 // TODO (Người 2): dán link model Teachable Machine vào đây (kết thúc bằng dấu /)
 // Khi train bản 2: chỉ cần đổi dòng này.
-const MODEL_URL = "https://teachablemachine.withgoogle.com/models/XXXXXXXX/";
+const MODEL_URL = "https://teachablemachine.withgoogle.com/models/r2G0A_Fv6/";
 
 // Dưới ngưỡng này thì coi là "AI chưa chắc"
 const CONFIDENCE_THRESHOLD = 0.7;
@@ -31,6 +31,10 @@ const CAMERA_SIZE = 400;
 let model = null;
 let webcam = null;
 let running = false;
+
+// Làm mượt: lấy trung bình vài khung hình gần nhất
+const SMOOTH_FRAMES = 5;
+const history = [];
 
 window.MoodMirror = {
   latest: null,
@@ -45,6 +49,22 @@ function emit(name, detail = {}) {
 async function startAI() {
   if (running) return;
   emit("mm:loading");
+
+  if (!window.isSecureContext) {
+    emit("mm:error", {
+      code: "camera-unsupported",
+      message: "Camera only works on HTTPS or localhost.",
+    });
+    return;
+  }
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    emit("mm:error", {
+      code: "camera-unsupported",
+      message: "This browser does not support camera access.",
+    });
+    return;
+  }
 
   try {
     if (!model) {
@@ -63,8 +83,10 @@ async function startAI() {
     await webcam.play();
   } catch (err) {
     const denied = err && (err.name === "NotAllowedError" || err.name === "PermissionDeniedError");
+    const missing = err && err.name === "NotFoundError";
+    const busy = err && (err.name === "NotReadableError" || err.name === "TrackStartError");
     emit("mm:error", {
-      code: denied ? "camera-denied" : "unknown",
+      code: denied ? "camera-denied" : missing ? "camera-not-found" : busy ? "camera-busy" : "unknown",
       message: String(err),
     });
     return;
@@ -81,6 +103,7 @@ async function startAI() {
 
 function stopAI() {
   running = false;
+  history.length = 0;
   if (webcam) webcam.stop();
 }
 
@@ -92,7 +115,17 @@ async function loop() {
 }
 
 async function predict() {
-  const all = await model.predict(webcam.canvas);
+  const raw = await model.predict(webcam.canvas);
+
+  // Lưu xác suất của khung hình này, chỉ giữ SMOOTH_FRAMES khung gần nhất
+  history.push(raw.map(p => p.probability));
+  if (history.length > SMOOTH_FRAMES) history.shift();
+
+  // Trung bình từng lớp qua các khung đã lưu
+  const all = raw.map((p, i) => ({
+    className: p.className,
+    probability: history.reduce((sum, h) => sum + h[i], 0) / history.length,
+  }));
 
   let top = all[0];
   for (const p of all) {
@@ -103,7 +136,7 @@ async function predict() {
     label: top.className,
     probability: top.probability,
     confident: top.probability >= CONFIDENCE_THRESHOLD,
-    all: all.map(p => ({ className: p.className, probability: p.probability })),
+    all: all,
   };
 
   window.MoodMirror.latest = result;
