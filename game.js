@@ -23,6 +23,7 @@ let timeLeft = 0;
 let timerId = null;
 let playing = false;
 let lastPrediction = null;
+let correctTime = null;
 
 gameArea.innerHTML =
   '<p id="game-target"></p>' +
@@ -51,7 +52,9 @@ elBtn.addEventListener("click", () => {
 function nextRound() {
   playing = true;
   target = GAME_CLASSES[Math.floor(Math.random() * GAME_CLASSES.length)];
-  timeLeft = GAME_SECONDS;
+  timeLeft = GAME_SECONDS; 
+  correctTime = null;
+   
   elTarget.textContent = "Làm mặt: " + target;
   elScore.textContent = "Điểm: " + score;
   elBtn.disabled = true;
@@ -64,18 +67,28 @@ function tick() {
   timeLeft -= 0.2;
   elTimer.textContent = "Còn " + Math.max(0, timeLeft).toFixed(1) + " giây";
 
-  // TODO (Người 4): đổi điều kiện thắng nếu cần (ví dụ phải giữ đủ 1 giây)
   if (lastPrediction && lastPrediction.confident && lastPrediction.label === target) {
-    score += 1;
-    elScore.textContent = "Điểm: " + score;
-    nextRound();
-    return;
+
+    if (correctTime === null) {
+      correctTime = Date.now();
+    }
+
+    if (Date.now() - correctTime >= 1000) {
+      score += 1;
+      elScore.textContent = "Điểm: " + score;
+      nextRound();
+      return;
+    }
+
+  } else {
+    correctTime = null;
   }
 
   if (timeLeft <= 0) {
     endGame();
   }
 }
+
 
 function endGame() {
   clearInterval(timerId);
