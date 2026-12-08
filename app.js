@@ -21,7 +21,7 @@
 
 // TODO (Người 2): dán link model Teachable Machine vào đây (kết thúc bằng dấu /)
 // Khi train bản 2: chỉ cần đổi dòng này.
-const MODEL_URL = "https://teachablemachine.withgoogle.com/models/r2G0A_Fv6/";
+const MODEL_URL = "https://teachablemachine.withgoogle.com/models/cah1mNTXE/";
 
 // Dưới ngưỡng này thì coi là "AI chưa chắc"
 const CONFIDENCE_THRESHOLD = 0.7;
