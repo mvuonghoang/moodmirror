@@ -26,6 +26,9 @@ const MODEL_URL = "https://teachablemachine.withgoogle.com/models/-TO1ljzt0/";
 // Dưới ngưỡng này thì coi là "AI chưa chắc"
 const CONFIDENCE_THRESHOLD = 0.7;
 
+const NO_FACE_LABEL = "Không có ai";
+
+
 const CAMERA_SIZE = 400;
 
 let model = null;
@@ -42,6 +45,8 @@ const LABEL_MAP = {
   "ngủ gật": "Buồn ngủ",
   "bình thường": "Bình thường",
   "ngáp": "Ngáp",
+  "noface": NO_FACE_LABEL,
+
 };
 
 function normalizeLabel(name) {
@@ -145,10 +150,19 @@ async function predict() {
     if (p.probability > top.probability) top = p;
   }
 
+  const noFaceItem = all.find(p => p.className === NO_FACE_LABEL);
+  const noFaceProb = noFaceItem ? noFaceItem.probability : 0;
+
+  // Chặn không nhận diện biểu cảm nếu rơi vào noface hoặc điểm noface nhích lên >= 20%
+  const isValidExpression =
+    top.className !== NO_FACE_LABEL &&
+    top.probability >= CONFIDENCE_THRESHOLD &&
+    noFaceProb < 0.2;
+
   const result = {
     label: top.className,
     probability: top.probability,
-    confident: top.probability >= CONFIDENCE_THRESHOLD,
+    confident: isValidExpression,
     all: all,
   };
 
