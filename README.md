@@ -1,109 +1,68 @@
 # MoodMirror
 
-AI nhận diện biểu cảm gương mặt: Vui vẻ, Ngạc nhiên, Bình thường, Buồn ngủ, Tức giận.
+AI nhìn khuôn mặt qua camera và cho biết bạn đang **Bình thường**, **Buồn ngủ** hay **Ngáp**, kèm tỉ lệ % cho từng trạng thái. Khi không có khuôn mặt trong khung hình, AI báo "Không thấy khuôn mặt" thay vì đoán bừa.
 
-Đồ án 2 -Nhập môn Công nghệ Thông tin.
+Đồ án 2, môn Nhập môn Công nghệ Thông tin (CSC00004), Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM.
 
-**Dùng thử:** https://mvuonghoang.github.io/moodmirror/
+**Dùng thử:** https://mvuonghoang.github.io/moodmirror/ (mở bằng điện thoại hoặc máy tính có camera)
 
-<!-- TODO (Người 4): giới thiệu ngắn, cách dùng, công nghệ, thành viên -->
+**Bảng tự thử:** _(dán link Google Sheets vào đây)_
+
+## Dành cho ai
+
+Học sinh, sinh viên muốn biết mình đã buồn ngủ chưa khi học khuya, và bất kỳ ai tò mò AI nhìn mặt người như thế nào, giỏi ở đâu, sai ở đâu.
+
+## Cách dùng
+
+1. Mở trang, kéo tới phần **Trải nghiệm**, bấm **Bắt đầu** và cho phép dùng camera.
+2. Ngồi cách camera khoảng 40–60 cm, nhìn thẳng, đủ ánh sáng phía trước mặt.
+3. Làm biểu cảm: mặt thả lỏng (Bình thường), mắt lim dim (Buồn ngủ), há to miệng (Ngáp).
+4. Chơi mini game **Làm mặt theo đề**: AI ra đề một biểu cảm, bạn có 5 giây để làm đúng và giữ trong 1 giây để ghi điểm.
+
+## AI của nhóm
+
+| | Phiên bản 1 | Phiên bản 2 (đang dùng) |
+|---|---|---|
+| Lớp | bình thường, ngáp, ngủ | bình thường, ngủ gật, ngáp, nonface |
+| Đã sửa gì | | Thêm lớp `nonface` (không có khuôn mặt) và thêm dữ liệu cho lớp bình thường |
+| Link model | [r2G0A_Fv6](https://teachablemachine.withgoogle.com/models/r2G0A_Fv6/) | [-TO1ljzt0](https://teachablemachine.withgoogle.com/models/-TO1ljzt0/) |
+
+Mở trang với `?v=1` (https://mvuonghoang.github.io/moodmirror/?v=1) để chạy lại bộ thử bằng phiên bản 1.
+
+Dưới 70% thì trang hiện "AI chưa chắc". Kết quả là trung bình của 5 khung hình gần nhất để số không nhảy liên tục.
 
 ## Công nghệ
 
-- Teachable Machine (huấn luyện model ảnh)
-- TensorFlow.js (chạy model ngay trong trình duyệt, ảnh không gửi đi đâu)
-- HTML, CSS, JavaScript
-- GitHub Pages
+- Teachable Machine: huấn luyện model ảnh
+- TensorFlow.js: chạy model ngay trong trình duyệt, ảnh camera không gửi đi đâu
+- HTML, CSS, JavaScript tự viết (có nhờ AI hỗ trợ)
+- GitHub Pages: đưa web lên mạng
 
-## Ai sửa file nào
+## Cấu trúc code
 
-| File | Người phụ trách | Nội dung |
-|---|---|---|
-| `index.html` | Leader | Khung trang, 5 phần, các `id` cố định |
-| `style.css` | Leader | Giao diện điện thoại và máy tính |
-| `ui.js` | Leader | Hiển thị kết quả: tên lớp, emoji, thanh % |
-| `app.js` | Người 2 | Tải model, bật camera trước, dự đoán, ngưỡng tin cậy |
-| `game.js` | Người 4 | Mini game "Làm mặt theo đề" |
-| `README.md` | Người 4 | Giới thiệu dự án |
+| File | Nội dung |
+|---|---|
+| `index.html` | Khung trang và 5 phần: Giới thiệu, Hướng dẫn, Trải nghiệm, AI sai khi nào?, Đội ngũ |
+| `style.css` | Giao diện cho điện thoại và máy tính |
+| `app.js` | Tải model, bật camera trước, dự đoán, ngưỡng tin cậy |
+| `ui.js` | Hiển thị kết quả (tên lớp, emoji, thanh %), menu, danh sách "AI sai khi nào?" |
+| `game.js` | Mini game "Làm mặt theo đề" |
 
-Nội dung "AI sai khi nào?" do Người 3 soạn và gửi Leader gắn vào `index.html`.
-
-## Giao kèo giữa các file
-
-`app.js` phát sự kiện, `ui.js` và `game.js` chỉ đọc.
+`app.js` phát sự kiện trên `window`, còn `ui.js` và `game.js` chỉ đọc:
 
 - `mm:loading`, `mm:ready`, `mm:error`
-- `mm:prediction` gồm `label`, `probability`, `confident`, `all`
-- Đọc nhanh giá trị gần nhất: `window.MoodMirror.latest`
+- `mm:prediction` gồm `label`, `probability`, `confident`, `noFace`, `all`
+- Giá trị gần nhất: `window.MoodMirror.latest`; phiên bản model: `window.MoodMirror.version`
 
-## Quy tắc làm việc
+## Thành viên
 
-1. **Không đẩy code trực tiếp lên `main`.** Mỗi người làm trên branch riêng của mình, xong thì mở Pull Request (PR) vào `main`.
-2. Chỉ sửa file của mình. Cần sửa file người khác thì nhắn người đó.
-3. Không đổi `id` trong `index.html`. Cần thêm `id` thì báo Leader.
-4. Dùng thống nhất 5 lớp trong Teachable Machine, giao diện, game và bảng thử, theo thứ tự: `Vui vẻ`, `Ngạc nhiên`, `Bình thường`, `Buồn ngủ`, `Tức giận`. Giữ nguyên chữ hoa, dấu và khoảng trắng trong từng tên lớp.
-5. Mỗi người có ít nhất 2 commit trên branch của mình. Sửa trực tiếp trên web GitHub cũng được tính.
-6. Không đưa ảnh mặt người hoặc thông tin cá nhân lên repo (repo công khai).
-7. Không đổi tên repo sau khi đã in mã QR.
-
-## Quy trình branch và Pull Request
-
-### Tên branch
- 
-Cách đặt tên branch: **`tên-thành-viên/việc`**
- 
-- `tên-thành-viên`: tên của bạn, viết thường, không dấu (ví dụ `an`, `binh`).
-- `việc`: việc bạn đang làm, viết thường, không dấu, nối bằng dấu gạch ngang.
-- Không dùng khoảng trắng hay ký tự đặc biệt.
- 
-Ví dụ (thay bằng tên thật của từng người):
- 
-| Việc | Ví dụ tên branch |
+| Thành viên | Phụ trách |
 |---|---|
-| Làm giao diện | `an/ui` |
-| Viết nội dung các phần | `an/noi-dung` |
-| Viết lõi AI | `binh/app` |
-| Cập nhật model bản 2 | `binh/model-v2` |
-| Soạn nội dung "AI sai khi nào?" | `chi/ai-sai` |
-| Viết game | `dung/game` |
-| Viết README | `dung/readme` |
- 
-Làm xong một việc, merge xong thì tạo branch mới cho việc tiếp theo.
+| Trần Ngọc Mỹ Trinh (nhóm trưởng) | Giao diện, `index.html`, `style.css`, `ui.js`, nội dung trang |
+| Nguyễn Kim Thủy | Huấn luyện model, `app.js` |
+| Đinh Trần Nguyên Phong | Dữ liệu, bộ thử, các trường hợp AI sai |
+| Trần Lê Minh Trí | Mini game `game.js`, README, poster |
 
-### Các bước
+## Quyền riêng tư
 
-1. Tạo branch từ `main` (trên web: bấm nút branch ở góc trái trên của trang Code, gõ tên mới, chọn **Create branch**).
-2. Sửa file trên branch đó và commit (mỗi commit một dòng mô tả rõ việc đã làm).
-3. Bấm **Compare & pull request**, ghi tiêu đề và mô tả ngắn: đã làm gì, sửa file nào.
-4. Chờ người duyệt. Có góp ý thì sửa tiếp trên cùng branch, PR tự cập nhật.
-5. Được duyệt thì bấm **Merge pull request**.
-6. Sau khi merge, bấm **Delete branch** và cập nhật lại bản mới từ `main` trước khi làm việc tiếp.
-
-### Ai duyệt
-
-- PR của Người 2, 3, 4: **Leader** duyệt và merge.
-- PR của Leader: **một thành viên khác** duyệt.
-- Mỗi PR cần ít nhất 1 người duyệt trước khi merge.
-
-### Lưu ý quan trọng
-
-- **Chọn "Create a merge commit" khi merge, không chọn "Squash and merge".** Squash gộp tất cả commit của PR thành một, làm số commit của bạn bị giảm và có thể không đủ 2 commit theo yêu cầu của đề.
-- **Phải merge hết vào `main` trước hạn nộp.** GV chỉ xem `main` và web trên GitHub Pages, nên code còn nằm ở branch hoặc PR chưa merge sẽ không được tính.
-- Email trong commit phải gắn với tài khoản GitHub của bạn, nếu không commit không hiện tên bạn trong lịch sử. Sửa trực tiếp trên web GitHub thì tự đúng.
-- Hai người sửa cùng một dòng sẽ gây xung đột (conflict) khi merge. Vì vậy mỗi người chỉ sửa file của mình.
-- PR nhỏ, merge sớm và thường xuyên, đừng để dồn thành một PR lớn cuối kỳ.
-
-### Cài đặt bảo vệ `main` (Leader làm một lần)
-
-1. Vào **Settings > Branches** (hoặc **Rules > Rulesets**), thêm quy tắc cho nhánh `main`.
-2. Bật **Require a pull request before merging** và đặt số người duyệt là 1.
-3. Lưu lại. Từ đó không ai đẩy thẳng lên `main` được nữa.
-
-Nên bật quy tắc này sau khi đã đưa 6 file khung đầu tiên lên `main`, để bước upload ban đầu không bị chặn.
-
-## Cách commit trên web GitHub
-
-1. Chuyển sang branch của mình (nút branch ở góc trái trên trang Code).
-2. Mở file cần sửa, bấm biểu tượng bút chì và sửa nội dung.
-3. Bấm **Commit changes**, chọn **Commit directly to the `<tên-branch>` branch** (không chọn `main`), ghi một dòng mô tả việc đã làm.
-4. Khi xong việc, mở Pull Request theo quy trình ở trên.
+Hình ảnh từ camera được xử lý ngay trên máy của bạn, không lưu và không gửi lên máy chủ. Repo không chứa ảnh mặt người hay thông tin cá nhân.
