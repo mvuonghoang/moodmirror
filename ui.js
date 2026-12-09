@@ -37,7 +37,10 @@ window.addEventListener("mm:ready", () => {
   elStart.style.display = "none";
   elStart.removeAttribute("aria-busy");
   elCamera.classList.remove("is-loading");
-  elStatus.textContent = "";
+  // ?v=1 dùng để chạy lại bộ thử với bản 1: ghi rõ để người thử không nhầm phiên bản
+  elStatus.textContent = window.MoodMirror.version === "v1"
+    ? "Đang dùng AI phiên bản 1 (bản cũ, dùng để chạy bộ thử)."
+    : "";
 });
 
 window.addEventListener("mm:error", (e) => {
@@ -61,7 +64,10 @@ window.addEventListener("mm:prediction", (e) => {
 
   if (!barsBuilt) buildBars(r.all);
 
-  if (r.confident) {
+  if (r.noFace) {
+    elEmoji.textContent = "🙈";
+    elLabel.textContent = "Không thấy khuôn mặt";
+  } else if (r.confident) {
     const style = CLASS_STYLE[r.label] || { emoji: "❔" };
     elEmoji.textContent = style.emoji;
     elLabel.textContent = r.label + " " + Math.round(r.probability * 100) + "%";
@@ -102,12 +108,13 @@ function updateBars(all) {
 }
 
 // ---------- "AI sai khi nào?" ----------
-// Người 3 (Phong) điền các trường hợp AI đoán sai vào đây, mỗi trường hợp một dòng { ... }.
-// Chỉ ghi chữ, KHÔNG đưa ảnh mặt người lên repo.
+// Các trường hợp AI đoán sai mà nhóm tìm ra khi chạy bộ thử, mỗi trường hợp một dòng { ... }.
+// Cần ít nhất 3 trường hợp thật. Chỉ ghi chữ, KHÔNG đưa ảnh mặt người lên repo.
 //   tinhHuong: chuyện gì xảy ra khi thử
 //   doan:      AI đoán là gì
 //   thucTe:    biểu cảm thật là gì
 //   lyDo:      vì sao nhóm nghĩ AI đoán sai
+// Ảnh các lần sai nằm trong Drive: Test/Phong/lỗi (TC-13 đến TC-18).
 const AI_SAI = [
   // { tinhHuong: "Phòng tối, chỉ có đèn màn hình", doan: "Buồn ngủ", thucTe: "Bình thường", lyDo: "Thiếu sáng nên mắt trông như đang nhắm" },
 ];
