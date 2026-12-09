@@ -1,6 +1,6 @@
 # MoodMirror
 
-AI nhìn khuôn mặt qua camera và cho biết bạn đang **Bình thường**, **Buồn ngủ** hay **Ngáp**, kèm tỉ lệ % cho từng trạng thái. Khi không có khuôn mặt trong khung hình, AI báo "Không thấy khuôn mặt" thay vì đoán bừa.
+AI nhìn khuôn mặt qua camera và cho biết bạn đang **Bình thường**, **Ngủ** hay **Ngáp**, kèm tỉ lệ % cho từng trạng thái. Khi không có khuôn mặt trong khung hình, AI báo "Không thấy khuôn mặt" thay vì đoán bừa.
 
 Đồ án 2, môn Nhập môn Công nghệ Thông tin (CSC00004), Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM.
 
@@ -16,7 +16,7 @@ Học sinh, sinh viên muốn biết mình đã buồn ngủ chưa khi học khu
 
 1. Mở trang, kéo tới phần **Trải nghiệm**, bấm **Bắt đầu** và cho phép dùng camera.
 2. Ngồi cách camera khoảng 40–60 cm, nhìn thẳng, đủ ánh sáng phía trước mặt.
-3. Làm biểu cảm: mặt thả lỏng (Bình thường), mắt lim dim (Buồn ngủ), há to miệng (Ngáp).
+3. Làm biểu cảm: mặt thả lỏng (Bình thường), mắt lim dim (Ngủ), há to miệng (Ngáp).
 4. Chơi mini game **Làm mặt theo đề**: AI ra đề một biểu cảm, bạn có 5 giây để làm đúng và giữ trong 1 giây để ghi điểm.
 
 ## AI của nhóm

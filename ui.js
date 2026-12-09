@@ -6,7 +6,7 @@
 // Tên lớp phải KHỚP CHÍNH XÁC với tên lớp trong Teachable Machine.
 // Nếu Người 2 đổi tên lớp thì sửa ở đây.
 const CLASS_STYLE = {
-  "Buồn ngủ":    { emoji: "😴", color: "var(--c-buon-ngu)" },
+  "Ngủ":         { emoji: "😴", color: "var(--c-buon-ngu)" },
   "Bình thường": { emoji: "😐", color: "var(--c-binh-thuong)" },
   "Ngáp":        { emoji: "🥱", color: "var(--c-ngap)" },
 };
@@ -116,7 +116,7 @@ function updateBars(all) {
 //   lyDo:      vì sao nhóm nghĩ AI đoán sai
 // Ảnh các lần sai nằm trong Drive: Test/Phong/lỗi (TC-13 đến TC-18).
 const AI_SAI = [
-  // { tinhHuong: "Phòng tối, chỉ có đèn màn hình", doan: "Buồn ngủ", thucTe: "Bình thường", lyDo: "Thiếu sáng nên mắt trông như đang nhắm" },
+  // { tinhHuong: "Phòng tối, chỉ có đèn màn hình", doan: "Ngủ", thucTe: "Bình thường", lyDo: "Thiếu sáng nên mắt trông như đang nhắm" },
 ];
 
 function renderAiSai() {
