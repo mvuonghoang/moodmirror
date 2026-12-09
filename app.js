@@ -26,8 +26,6 @@ const MODEL_URL = "https://teachablemachine.withgoogle.com/models/-TO1ljzt0/";
 // Dưới ngưỡng này thì coi là "AI chưa chắc"
 const CONFIDENCE_THRESHOLD = 0.7;
 
-const NO_FACE_LABEL = "Không có ai";
-
 
 const CAMERA_SIZE = 400;
 
@@ -39,19 +37,23 @@ let running = false;
 const SMOOTH_FRAMES = 5;
 const history = [];
 
-// Chuẩn hoá tên lớp từ Teachable Machine (hỗ trợ cả bản V1 viết thường / "ngủ gật")
+// Chuẩn hoá tên 3 lớp biểu cảm chính
 const LABEL_MAP = {
   "buồn ngủ": "Buồn ngủ",
   "ngủ gật": "Buồn ngủ",
   "bình thường": "Bình thường",
   "ngáp": "Ngáp",
-  "noface": NO_FACE_LABEL,
-
 };
+
+// Nhận diện lớp nonface (bất kể viết hoa/thường hay noface/nonface)
+function isNoFaceClass(name) {
+  const key = String(name || "").trim().toLowerCase().replace(/[\s_-]+/g, "");
+  return key === "nonface" || key === "noface" || key === "khongcoai" || key === "khôngcóai";
+}
 
 function normalizeLabel(name) {
   const key = String(name || "").trim().toLowerCase();
-  return LABEL_MAP[key] || name;
+  return LABEL_MAP[key] || String(name || "").trim();
 }
 
 window.MoodMirror = {
@@ -94,14 +96,12 @@ async function startAI() {
   }
 
   try {
-    // flip = true: lật gương cho tự nhiên
     webcam = new tmImage.Webcam(CAMERA_SIZE, CAMERA_SIZE, true);
-    // facingMode "user" = camera trước (quan trọng trên điện thoại)
     await webcam.setup({ facingMode: "user" });
     await webcam.play();
   } catch (err) {
     const denied = err && (err.name === "NotAllowedError" || err.name === "PermissionDeniedError");
-    const missing = err && err.name === "NotFoundError";
+    const missing = err && (err.name === "NotFoundError");
     const busy = err && (err.name === "NotReadableError" || err.name === "TrackStartError");
     emit("mm:error", {
       code: denied ? "camera-denied" : missing ? "camera-not-found" : busy ? "camera-busy" : "unknown",
@@ -135,34 +135,46 @@ async function loop() {
 async function predict() {
   const raw = await model.predict(webcam.canvas);
 
-  // Lưu xác suất của khung hình này, chỉ giữ SMOOTH_FRAMES khung gần nhất
   history.push(raw.map(p => p.probability));
   if (history.length > SMOOTH_FRAMES) history.shift();
 
-  // Trung bình từng lớp qua các khung đã lưu
-  const all = raw.map((p, i) => ({
+  // Trung bình xác suất qua các khung hình gần nhất
+  const averaged = raw.map((p, i) => ({
+    isNoFace: isNoFaceClass(p.className),
     className: normalizeLabel(p.className),
     probability: history.reduce((sum, h) => sum + h[i], 0) / history.length,
   }));
 
-  let top = all[0];
-  for (const p of all) {
-    if (p.probability > top.probability) top = p;
+  // Tìm lớp cao nhất trong cả 4 lớp
+  let topRaw = averaged[0];
+  for (const p of averaged) {
+    if (p.probability > topRaw.probability) topRaw = p;
   }
 
-  const noFaceItem = all.find(p => p.className === NO_FACE_LABEL);
+  const noFaceItem = averaged.find(p => p.isNoFace);
   const noFaceProb = noFaceItem ? noFaceItem.probability : 0;
 
-  // Chặn không nhận diện biểu cảm nếu rơi vào noface hoặc điểm noface nhích lên >= 20%
-  const isValidExpression =
-    top.className !== NO_FACE_LABEL &&
-    top.probability >= CONFIDENCE_THRESHOLD &&
-    noFaceProb < 0.2;
+  // Xác định đang là nonface nếu nonface đứng đầu hoặc chiếm từ 35% trở lên
+  const detectedNoFace = topRaw.isNoFace || noFaceProb >= 0.35;
+
+  // Lọc bỏ hoàn toàn nonface khỏi danh sách gửi sang ui.js
+  // Nếu là nonface -> ép cả 3 thanh chính về 0
+  const all = averaged
+    .filter(p => !p.isNoFace)
+    .map(p => ({
+      className: p.className,
+      probability: detectedNoFace ? 0 : p.probability,
+    }));
+
+  let topMain = all[0];
+  for (const p of all) {
+    if (p.probability > topMain.probability) topMain = p;
+  }
 
   const result = {
-    label: top.className,
-    probability: top.probability,
-    confident: isValidExpression,
+    label: topMain.className,
+    probability: detectedNoFace ? 0 : topMain.probability,
+    confident: !detectedNoFace && topMain.probability >= CONFIDENCE_THRESHOLD,
     all: all,
   };
 
