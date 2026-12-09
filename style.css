@@ -13,12 +13,10 @@
   --line: rgba(255, 255, 255, .09);
 
   /* Màu từng biểu cảm, ui.js dùng cho thanh %.
-     Tên khớp 5 lớp trong Teachable Machine. */
-  --c-vui-ve: #e8b86a;
-  --c-ngac-nhien: #f2f0ea;
-  --c-binh-thuong: #8a8f9c;
+     Tên khớp 3 lớp trong Teachable Machine. */
   --c-buon-ngu: #7d8fc9;
-  --c-tuc-gian: #d9735f;
+  --c-binh-thuong: #8a8f9c;
+  --c-ngap: #e8b86a;
 
   --font: "Be Vietnam Pro", system-ui, sans-serif;
 }

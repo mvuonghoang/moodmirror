@@ -9,10 +9,10 @@
    "mm:loading"     {}                       đang tải model/camera
    "mm:ready"       {}                       camera và model sẵn sàng
    "mm:prediction"  {
-       label:       "Vui vẻ",                lớp cao nhất
+       label:       "Buồn ngủ",              lớp cao nhất
        probability: 0.93,                    từ 0 đến 1
        confident:   true,                    false nếu dưới CONFIDENCE_THRESHOLD
-       all: [{ className: "Vui vẻ", probability: 0.93 }, ...]   cả 5 lớp
+       all: [{ className: "Buồn ngủ", probability: 0.93 }, ...]   cả 3 lớp
    }
    "mm:error"       { code, message }        code: "camera-denied" | "model-failed" | "unknown"
 
@@ -35,6 +35,19 @@ let running = false;
 // Làm mượt: lấy trung bình vài khung hình gần nhất
 const SMOOTH_FRAMES = 5;
 const history = [];
+
+// Chuẩn hoá tên lớp từ Teachable Machine (hỗ trợ cả bản V1 viết thường / "ngủ gật")
+const LABEL_MAP = {
+  "buồn ngủ": "Buồn ngủ",
+  "ngủ gật": "Buồn ngủ",
+  "bình thường": "Bình thường",
+  "ngáp": "Ngáp",
+};
+
+function normalizeLabel(name) {
+  const key = String(name || "").trim().toLowerCase();
+  return LABEL_MAP[key] || name;
+}
 
 window.MoodMirror = {
   latest: null,
@@ -123,7 +136,7 @@ async function predict() {
 
   // Trung bình từng lớp qua các khung đã lưu
   const all = raw.map((p, i) => ({
-    className: p.className,
+    className: normalizeLabel(p.className),
     probability: history.reduce((sum, h) => sum + h[i], 0) / history.length,
   }));
 

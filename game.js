@@ -7,12 +7,12 @@
    (báo Leader).
 
    Dữ liệu nhận được từ "mm:prediction" (e.detail):
-     label       tên lớp cao nhất, ví dụ "Vui vẻ"
+     label       tên lớp cao nhất, ví dụ "Buồn ngủ"
      probability từ 0 đến 1
      confident   true/false
    ============================================================ */
 
-const GAME_CLASSES = ["Vui vẻ", "Ngạc nhiên", "Bình thường", "Buồn ngủ", "Tức giận"];
+const GAME_CLASSES = ["Buồn ngủ", "Bình thường", "Ngáp"];
 const GAME_SECONDS = 5;
 
 const gameArea = document.getElementById("game-area");
