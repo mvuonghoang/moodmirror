@@ -12,16 +12,25 @@
        label:       "Buồn ngủ",              lớp cao nhất
        probability: 0.93,                    từ 0 đến 1
        confident:   true,                    false nếu dưới CONFIDENCE_THRESHOLD
+       noFace:      false,                   true nếu AI thấy không có khuôn mặt (lớp nonface)
        all: [{ className: "Buồn ngủ", probability: 0.93 }, ...]   cả 3 lớp
    }
    "mm:error"       { code, message }        code: "camera-denied" | "model-failed" | "unknown"
 
    Có thể đọc nhanh giá trị gần nhất: window.MoodMirror.latest
+   Phiên bản model đang chạy: window.MoodMirror.version ("v1" hoặc "v2")
    ============================================================ */
 
-// TODO (Người 2): dán link model Teachable Machine vào đây (kết thúc bằng dấu /)
-// Khi train bản 2: chỉ cần đổi dòng này.
-const MODEL_URL = "https://teachablemachine.withgoogle.com/models/-TO1ljzt0/";
+// Hai phiên bản model (link kết thúc bằng dấu /)
+//   v1: 3 lớp bình thường, ngáp, ngủ
+//   v2: thêm lớp nonface và thêm dữ liệu, sửa lỗi bản 1 nhận nhầm khi không có mặt
+// Mặc định dùng v2. Muốn chạy lại bộ thử với bản 1 thì mở trang với ?v=1
+const MODELS = {
+  v1: "https://teachablemachine.withgoogle.com/models/r2G0A_Fv6/",
+  v2: "https://teachablemachine.withgoogle.com/models/-TO1ljzt0/",
+};
+const MODEL_VERSION = new URLSearchParams(location.search).get("v") === "1" ? "v1" : "v2";
+const MODEL_URL = MODELS[MODEL_VERSION];
 
 // Dưới ngưỡng này thì coi là "AI chưa chắc"
 const CONFIDENCE_THRESHOLD = 0.7;
@@ -41,6 +50,7 @@ const history = [];
 const LABEL_MAP = {
   "buồn ngủ": "Buồn ngủ",
   "ngủ gật": "Buồn ngủ",
+  "ngủ": "Buồn ngủ",
   "bình thường": "Bình thường",
   "ngáp": "Ngáp",
 };
@@ -58,6 +68,7 @@ function normalizeLabel(name) {
 
 window.MoodMirror = {
   latest: null,
+  version: MODEL_VERSION,
   start: startAI,
   stop: stopAI,
 };
@@ -175,6 +186,7 @@ async function predict() {
     label: topMain.className,
     probability: detectedNoFace ? 0 : topMain.probability,
     confident: !detectedNoFace && topMain.probability >= CONFIDENCE_THRESHOLD,
+    noFace: detectedNoFace,
     all: all,
   };
 
