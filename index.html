@@ -17,16 +17,15 @@
        Cần thêm/đổi id thì báo Leader.
        ============================================================ -->
 
-  <!-- Hai khuôn mặt nằm trong 2 chữ "o" của tiêu đề: vui vẻ và tức giận -->
+  <!-- Hai khuôn mặt nằm trong 2 chữ "o" của tiêu đề: buồn ngủ và ngáp -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="face-vui" viewBox="0 0 20 20" fill="none" stroke="#f2f0ea" stroke-width="2" stroke-linecap="round">
-      <path d="M4.6 9.2q1.7-2.4 3.4 0M12 9.2q1.7-2.4 3.4 0"/>
-      <path d="M5.2 12.4q4.8 5.2 9.6 0"/>
+    <symbol id="face-ngu" viewBox="0 0 20 20" fill="none" stroke="#f2f0ea" stroke-width="2" stroke-linecap="round">
+      <path d="M4.6 8.6q1.7 2.2 3.4 0M12 8.6q1.7 2.2 3.4 0"/>
+      <path d="M7.6 14h4.8"/>
     </symbol>
-    <symbol id="face-gian" viewBox="0 0 20 20" fill="none" stroke="#f2f0ea" stroke-width="2" stroke-linecap="round">
-      <path d="M4.2 6.2l4.2 2.2M15.8 6.2l-4.2 2.2"/>
-      <circle cx="7" cy="10.6" r="1.1" fill="#f2f0ea" stroke="none"/><circle cx="13" cy="10.6" r="1.1" fill="#f2f0ea" stroke="none"/>
-      <path d="M6.2 15.6q3.8-3.4 7.6 0"/>
+    <symbol id="face-ngap" viewBox="0 0 20 20" fill="none" stroke="#f2f0ea" stroke-width="2" stroke-linecap="round">
+      <path d="M4.6 8.4h3.4M12 8.4h3.4"/>
+      <ellipse cx="10" cy="13.8" rx="2.2" ry="2.6"/>
     </symbol>
   </svg>
 
@@ -52,8 +51,8 @@
     <div class="orbit o2" aria-hidden="true"></div>
     <div class="orbit o1" aria-hidden="true"><span class="planet"></span></div>
     <div class="mirror">
-      <h1 aria-label="MoodMirror">M<span class="o"><span>o</span><svg class="face" aria-hidden="true"><use href="#face-vui"/></svg></span><span class="o"><span>o</span><svg class="face" aria-hidden="true"><use href="#face-gian"/></svg></span>dMirror</h1>
-      <span class="reflect" aria-hidden="true">M<span class="o"><span>o</span><svg class="face" aria-hidden="true"><use href="#face-vui"/></svg></span><span class="o"><span>o</span><svg class="face" aria-hidden="true"><use href="#face-gian"/></svg></span>dMirror</span>
+      <h1 aria-label="MoodMirror">M<span class="o"><span>o</span><svg class="face" aria-hidden="true"><use href="#face-ngu"/></svg></span><span class="o"><span>o</span><svg class="face" aria-hidden="true"><use href="#face-ngap"/></svg></span>dMirror</h1>
+      <span class="reflect" aria-hidden="true">M<span class="o"><span>o</span><svg class="face" aria-hidden="true"><use href="#face-ngu"/></svg></span><span class="o"><span>o</span><svg class="face" aria-hidden="true"><use href="#face-ngap"/></svg></span>dMirror</span>
     </div>
     <p><span>Khám phá biểu cảm của bạn qua lăng kính trí tuệ nhân tạo.</span> <span>Một ánh nhìn, một khoảnh khắc, một trải nghiệm mới.</span></p>
     <div class="cta">
@@ -71,17 +70,17 @@
         <div class="y">
           <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="rgba(232,184,106,.08)" stroke="rgba(232,184,106,.55)"/><g fill="none" stroke="#e8b86a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="18" r="7"/><circle cx="17.5" cy="17" r=".6"/><circle cx="22.5" cy="17" r=".6"/><path d="M17.3 20.2c1.5 1.4 3.9 1.4 5.4 0"/><path d="M12 29c2.2-2.2 5-3.2 8-3.2s5.8 1 8 3.2"/></g></svg>
           <h3>MoodMirror là gì?</h3>
-          <p>Ứng dụng AI nhận diện biểu cảm khuôn mặt theo thời gian thực qua camera.</p>
+          <p>AI nhìn khuôn mặt qua camera và cho biết bạn đang <strong>Bình thường</strong>, <strong>Buồn ngủ</strong> hay <strong>Ngáp</strong>, kèm tỉ lệ % cho từng trạng thái.</p>
         </div>
         <div class="y">
           <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="rgba(232,184,106,.08)" stroke="rgba(232,184,106,.55)"/><g fill="none" stroke="#e8b86a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="12" width="16" height="16" rx="3"/><path d="M16 9v3M20 9v3M24 9v3M16 28v3M20 28v3M24 28v3M9 16h3M9 20h3M9 24h3M28 16h3M28 20h3M28 24h3"/></g></svg>
           <h3>Công nghệ nền tảng</h3>
-          <p>Mô hình do nhóm tự huấn luyện bằng Teachable Machine, nhận ra 3 trạng thái biểu cảm.</p>
+          <p>Mô hình do nhóm tự thu ảnh và huấn luyện bằng Teachable Machine, chạy ngay trong trình duyệt. Khi không thấy khuôn mặt, AI sẽ báo thay vì đoán bừa.</p>
         </div>
         <div class="y">
           <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="rgba(232,184,106,.08)" stroke="rgba(232,184,106,.55)"/><g fill="none" stroke="#e8b86a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="17" r="3.5"/><circle cx="25" cy="18" r="2.8"/><path d="M10 28c.8-3.3 3.2-5 6-5s5.2 1.7 6 5"/><path d="M21.5 23.6c1-.8 2.2-1.2 3.5-1.2 2.3 0 4.2 1.4 4.9 4"/></g></svg>
           <h3>Đối tượng trải nghiệm</h3>
-          <p>Bất kỳ ai muốn khám phá cách AI nhận diện biểu cảm, cùng khả năng và giới hạn của nó.</p>
+          <p>Học sinh, sinh viên muốn biết mình đã buồn ngủ chưa khi học khuya, và bất kỳ ai tò mò AI nhìn mặt người như thế nào, giỏi ở đâu, sai ở đâu.</p>
         </div>
       </div>
     </section>
@@ -90,12 +89,12 @@
     <section id="huong-dan">
       <h2>Hướng dẫn</h2>
       <ol class="steps">
-        <li><h3>Kết nối camera</h3><p>Nhấn “Trải nghiệm ngay” và cấp quyền truy cập camera trên thiết bị của bạn.</p></li>
-        <li><h3>Điều chỉnh vị trí</h3><p>Đặt khuôn mặt cách camera khoảng một cánh tay, nhìn thẳng vào ống kính và đảm bảo khuôn mặt nằm trong khung hình.</p></li>
-        <li><h3>Khám phá biểu cảm</h3><p>Thể hiện các biểu cảm khác nhau và quan sát kết quả dự đoán cùng tỷ lệ tin cậy của AI theo thời gian thực.</p></li>
+        <li><h3>Bật camera</h3><p>Kéo xuống phần Trải nghiệm, bấm “Bắt đầu” và chọn Cho phép khi trình duyệt hỏi quyền dùng camera.</p></li>
+        <li><h3>Đặt khuôn mặt</h3><p>Ngồi cách camera khoảng 40–60 cm (một cánh tay), nhìn thẳng, để cả khuôn mặt nằm giữa khung và chỉ một người trong hình.</p></li>
+        <li><h3>Làm biểu cảm</h3><p><strong>Bình thường:</strong> mặt thả lỏng, mắt mở. <strong>Buồn ngủ:</strong> mắt lim dim gần nhắm, đầu hơi gục. <strong>Ngáp:</strong> há to miệng như đang ngáp. Giữ mỗi biểu cảm 1–2 giây để AI kịp đoán.</p></li>
       </ol>
       <div class="notes">
-        <p class="note"><strong>Mẹo để AI nhận diện tốt hơn:</strong> Đảm bảo môi trường đủ ánh sáng, hạn chế che khuất khuôn mặt và giữ biểu cảm rõ ràng.</p>
+        <p class="note"><strong>Mẹo để AI đoán đúng:</strong> Đèn chiếu từ phía trước mặt, không ngồi ngược sáng. Không che miệng hay mắt bằng tay, khẩu trang. Làm biểu cảm rõ ràng. Khi AI hiện “AI chưa chắc” nghĩa là không lớp nào vượt 70%, hãy làm biểu cảm rõ hơn hoặc lại gần camera.</p>
         <p class="note privacy"><strong>Quyền riêng tư:</strong> Hình ảnh từ camera được xử lý trực tiếp trên trình duyệt, không gửi đến máy chủ.</p>
       </div>
     </section>
