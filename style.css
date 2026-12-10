@@ -333,13 +333,14 @@ main section > .subhead { margin: -6px 0 14px; color: var(--gold); font-weight: 
 .game-meters { display: grid; gap: 10px; }
 
 .game-meter { width: 100%; display: flex; align-items: center; gap: 10px; font-size: .85em; }
-.game-meter-label { width: 5.2rem; flex-shrink: 0; text-align: left; color: var(--muted); }
+.game-meter-label { width: 5.2rem; flex-shrink: 0; text-align: left; color: #e4e3ea; font-weight: 500; }
 .game-track { flex: 1; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .08); overflow: hidden; }
 .game-fill { display: block; height: 100%; border-radius: 4px; transform: scaleX(0); transform-origin: left; }
 .game-time { background: var(--ink); }
 .game-hold { background: var(--gold); box-shadow: 0 0 12px rgba(232, 184, 106, .6); }
 .game-hurry .game-time { background: #e0705f; }
-.game-card[data-state="idle"] .game-meters, .game-card[data-state="over"] .game-meters { opacity: .35; }
+/* chưa chơi hoặc đã hết giờ: chỉ làm mờ thanh, chữ vẫn rõ */
+.game-card[data-state="idle"] .game-track, .game-card[data-state="over"] .game-track { opacity: .5; }
 
 #game-btn {
   justify-self: start; min-width: 13rem; min-height: 54px; padding: 0 28px;
