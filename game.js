@@ -1,5 +1,5 @@
 /* ============================================================
-   FILE NÀY DO: NGƯỜI 4 (mini game "Làm mặt theo đề")
+   FILE NÀY DO: NGƯỜI 4 (mini game "Thử thách biểu cảm")
    Chỉ ĐỌC kết quả từ app.js qua sự kiện "mm:prediction"
    hoặc window.MoodMirror.latest. KHÔNG tự gọi model.
    Chỉ đổ nội dung vào #game-area. Style nằm trong style.css, class bắt đầu bằng "game-".
@@ -31,31 +31,28 @@
   gameArea.innerHTML = `
     <div class="game-card" data-state="idle">
       <div class="game-stage">
-        <p class="game-target" id="game-target" aria-live="polite">Làm đúng biểu cảm AI ra đề trong 5 giây</p>
-        <p class="game-hint" id="game-hint">Giữ đúng 1 giây để ghi điểm. Hết giờ mà chưa làm đúng là thua.</p>
+        <p class="game-target" id="game-target" aria-live="polite">Bạn có thể bắt kịp thử thách của AI?</p>
+        <p class="game-hint" id="game-hint">Thể hiện đúng biểu cảm được yêu cầu trong vòng 5 giây và duy trì ít nhất 1 giây để ghi điểm. Chinh phục càng nhiều thử thách, điểm số của bạn càng cao!</p>
       </div>
 
       <div class="game-live">
         <canvas class="game-cam" width="480" height="480" aria-hidden="true"></canvas>
-        <div class="game-stats">
-          <p>Điểm <strong id="game-score">0</strong></p>
-          <p>Kỷ lục <strong id="game-best">0</strong></p>
-        </div>
-        <p class="game-seen">AI đang thấy: <strong id="game-seen">Chưa bật camera</strong></p>
+        <p class="game-stats">Điểm số: <strong id="game-score">0</strong><span class="game-sep" aria-hidden="true">|</span>Kỷ lục: <strong id="game-best">0</strong></p>
+        <p class="game-seen">AI nhận diện: <strong id="game-seen">Đang chờ kết nối camera</strong></p>
       </div>
 
       <div class="game-meters" aria-hidden="true">
         <div class="game-meter">
-          <span class="game-meter-label">Thời gian</span>
+          <span class="game-meter-label">Thời gian còn lại</span>
           <span class="game-track"><span class="game-fill game-time"></span></span>
         </div>
         <div class="game-meter">
-          <span class="game-meter-label">Giữ đúng</span>
+          <span class="game-meter-label">Tiến độ giữ biểu cảm</span>
           <span class="game-track"><span class="game-fill game-hold"></span></span>
         </div>
       </div>
 
-      <button id="game-btn" type="button">Bật camera và chơi</button>
+      <button id="game-btn" type="button">Bắt đầu thử thách</button>
     </div>`;
 
   const card = gameArea.querySelector(".game-card");
@@ -96,7 +93,7 @@
   });
 
   window.addEventListener("mm:ready", () => {
-    elBtn.textContent = "Chơi";
+    elBtn.textContent = "Bắt đầu thử thách";
     elBtn.disabled = false;
     if (waitingCamera) {
       waitingCamera = false;
@@ -108,7 +105,7 @@
     if (!waitingCamera) return;
     waitingCamera = false;
     elBtn.disabled = false;
-    elBtn.textContent = "Bật camera và chơi";
+    elBtn.textContent = "Bắt đầu thử thách";
     elTarget.textContent = "Không bật được camera";
     elHint.textContent = "Xem lý do ở phần Trải nghiệm phía trên rồi thử lại.";
   });
@@ -119,7 +116,7 @@
   camCtx.fillStyle = "#9a9aa3";
   camCtx.font = "500 22px 'Be Vietnam Pro', system-ui, sans-serif";
   camCtx.textAlign = "center";
-  camCtx.fillText("Camera sẽ hiện ở đây", camCanvas.width / 2, camCanvas.height / 2);
+  camCtx.fillText("Camera của bạn sẽ hiển thị tại đây.", camCanvas.width / 2, camCanvas.height / 2);
 
   function drawCam() {
     const src = document.querySelector("#camera-box canvas");
@@ -232,6 +229,6 @@
       : "Đề cuối là \"" + target + "\". Kỷ lục hiện tại: " + best + " điểm.";
     setState("over");
     elBtn.hidden = false;
-    elBtn.textContent = "Chơi lại";
+    elBtn.textContent = "Thử thách lại";
   }
 })();

@@ -17,7 +17,7 @@ Học sinh, sinh viên muốn biết mình đã buồn ngủ chưa khi học khu
 1. Mở trang, kéo tới phần **Trải nghiệm**, bấm **Bắt đầu** và cho phép dùng camera.
 2. Ngồi cách camera khoảng 40–60 cm, nhìn thẳng, đủ ánh sáng phía trước mặt.
 3. Làm biểu cảm: mặt thả lỏng (Bình thường), mắt lim dim (Ngủ), há to miệng (Ngáp).
-4. Chơi mini game **Làm mặt theo đề**: AI ra đề một biểu cảm, bạn có 5 giây để làm đúng và giữ trong 1 giây để ghi điểm.
+4. Chơi mini game **Thử thách biểu cảm**: AI ra đề một biểu cảm, bạn có 5 giây để làm đúng và giữ trong 1 giây để ghi điểm.
 
 ## AI của nhóm
 
@@ -46,7 +46,7 @@ Dưới 70% thì trang hiện "AI chưa chắc". Kết quả là trung bình c�
 | `style.css` | Giao diện cho điện thoại và máy tính |
 | `app.js` | Tải model, bật camera trước, dự đoán, ngưỡng tin cậy |
 | `ui.js` | Hiển thị kết quả (tên lớp, emoji, thanh %), menu, danh sách "AI sai khi nào?" |
-| `game.js` | Mini game "Làm mặt theo đề" |
+| `game.js` | Mini game "Thử thách biểu cảm" |
 
 `app.js` phát sự kiện trên `window`, còn `ui.js` và `game.js` chỉ đọc:
 
