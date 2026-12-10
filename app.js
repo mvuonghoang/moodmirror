@@ -41,6 +41,7 @@ const CAMERA_SIZE = 400;
 let model = null;
 let webcam = null;
 let running = false;
+let starting = false; // đang tải model/camera: chặn bấm Bắt đầu 2 lần (nút ở Trải nghiệm và nút trong game)
 
 // Làm mượt: lấy trung bình vài khung hình gần nhất
 const SMOOTH_FRAMES = 5;
@@ -78,7 +79,16 @@ function emit(name, detail = {}) {
 }
 
 async function startAI() {
-  if (running) return;
+  if (running || starting) return;
+  starting = true;
+  try {
+    await setupAI();
+  } finally {
+    starting = false;
+  }
+}
+
+async function setupAI() {
   emit("mm:loading");
 
   if (!window.isSecureContext) {
