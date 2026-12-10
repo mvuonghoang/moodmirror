@@ -284,25 +284,46 @@ main section > .subhead { margin: -6px 0 14px; color: var(--gold); font-weight: 
 .bar-value { width: 2.8rem; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; transition: color .25s ease; }
 
 /* ---------- Game "Làm mặt theo đề" (game.js tạo các phần tử .game-*) ---------- */
+/* Không đóng khung: game nằm thẳng trên nền sao như các mục khác.
+   Điện thoại: xếp dọc. Máy tính: camera bên trái, đề và điểm bên phải (giống mục Trải nghiệm). */
 .game-card {
   position: relative;
-  max-width: 560px; margin: 0 auto; padding: 22px 20px 24px;
   display: grid; gap: 20px;
-  border: 1px solid var(--line); border-radius: 24px;
-  background: radial-gradient(circle at 50% 0%, rgba(232, 184, 106, .09), transparent 60%), rgba(10, 10, 16, .72);
-  text-align: center;
-  transition: border-color .25s ease, box-shadow .25s ease;
+  grid-template-areas: "stats" "stage" "cam" "meters" "btn";
 }
-.game-card[data-state="holding"] { border-color: rgba(232, 184, 106, .6); box-shadow: 0 0 36px rgba(232, 184, 106, .18); }
+.game-stats { grid-area: stats; }
+.game-stage { grid-area: stage; }
+.game-live { grid-area: cam; }
+.game-meters { grid-area: meters; }
+#game-btn { grid-area: btn; }
 
-.game-stats { display: flex; justify-content: space-between; font-size: .9em; color: var(--muted); }
+.game-stats { display: flex; gap: 28px; font-size: .9em; color: var(--muted); }
 .game-stats p { margin: 0; }
 .game-stats strong { margin-left: 6px; color: var(--ink); font-size: 1.3em; font-variant-numeric: tabular-nums; }
 
-.game-stage { display: grid; gap: 10px; justify-items: center; }
-.game-emoji { font-size: clamp(4rem, 22vw, 5.6rem); line-height: 1; }
+.game-stage { display: grid; gap: 8px; }
 .game-target { margin: 0; font-size: 1.45rem; font-weight: 700; line-height: 1.3; text-wrap: balance; }
-.game-hint { margin: 0; min-height: 3.2em; max-width: 34ch; color: #c9c8cf; font-size: .95em; text-wrap: balance; }
+.game-hint { margin: 0; min-height: 3.2em; max-width: 38ch; color: #c9c8cf; font-size: .95em; text-wrap: pretty; }
+
+/* Khung camera lớn: rộng hết bề ngang, dòng "AI đang thấy" nằm đè ở đáy khung */
+.game-live { position: relative; width: 100%; max-width: 480px; }
+.game-cam {
+  display: block; width: 100%; height: auto; aspect-ratio: 1;
+  border-radius: 20px; border: 1px solid var(--line);
+  background: radial-gradient(circle at 50% 42%, rgba(232, 184, 106, .10), transparent 55%), #07070b;
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+.game-card[data-state="holding"] .game-cam { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+.game-seen {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+  margin: 0; padding: 6px 14px; max-width: calc(100% - 24px);
+  border-radius: 999px; background: rgba(0, 0, 0, .66);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  color: #c9c8cf; font-size: .88em; white-space: nowrap;
+}
+.game-seen strong { color: var(--ink); font-weight: 600; }
+
+.game-meters { display: grid; gap: 10px; }
 
 .game-meter { width: 100%; display: flex; align-items: center; gap: 10px; font-size: .85em; }
 .game-meter-label { width: 5.2rem; flex-shrink: 0; text-align: left; color: var(--muted); }
@@ -311,15 +332,10 @@ main section > .subhead { margin: -6px 0 14px; color: var(--gold); font-weight: 
 .game-time { background: var(--ink); }
 .game-hold { background: var(--gold); box-shadow: 0 0 12px rgba(232, 184, 106, .6); }
 .game-hurry .game-time { background: #e0705f; }
-.game-card[data-state="idle"] .game-meter, .game-card[data-state="over"] .game-meter { opacity: .35; }
-
-.game-live { display: flex; align-items: center; justify-content: center; gap: 14px; text-align: left; }
-.game-live p { margin: 0; color: var(--muted); font-size: .9em; line-height: 1.4; }
-.game-live strong { color: var(--ink); font-size: 1.1em; font-weight: 600; }
-.game-cam { width: 72px; height: 72px; border-radius: 50%; border: 1px solid var(--line); background: #07070b; object-fit: cover; }
+.game-card[data-state="idle"] .game-meters, .game-card[data-state="over"] .game-meters { opacity: .35; }
 
 #game-btn {
-  justify-self: center; min-width: 13rem; min-height: 54px; padding: 0 28px;
+  justify-self: start; min-width: 13rem; min-height: 54px; padding: 0 28px;
   font: inherit; font-size: 1.05rem; font-weight: 500;
   border: 1px solid var(--ink); border-radius: 999px;
   background: var(--ink); color: #000;
@@ -329,14 +345,14 @@ main section > .subhead { margin: -6px 0 14px; color: var(--gold); font-weight: 
 #game-btn:disabled { opacity: .55; cursor: progress; }
 #game-btn[hidden] { display: none; }
 
-/* Được điểm: thẻ sáng vàng và chữ "+1" bay lên */
-.game-hit { animation: game-flash .6s ease; }
-.game-hit::after {
-  content: "+1"; position: absolute; left: 50%; top: 34%;
+/* Được điểm: viền camera sáng vàng và chữ "+1" bay lên giữa khung camera */
+.game-hit .game-cam { animation: game-flash .6s ease; }
+.game-hit .game-live::after {
+  content: "+1"; position: absolute; left: 50%; top: 40%;
   font-size: 2rem; font-weight: 800; color: var(--gold); text-shadow: 0 0 18px rgba(232, 184, 106, .7);
   pointer-events: none; animation: game-plus .8s ease forwards;
 }
-@keyframes game-flash { 30% { border-color: var(--gold); box-shadow: 0 0 48px rgba(232, 184, 106, .35); } }
+@keyframes game-flash { 30% { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold), 0 0 48px rgba(232, 184, 106, .45); } }
 @keyframes game-plus { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, -48px); } }
 
 /* ---------- Hover: chỉ trên thiết bị có chuột (vàng = đang trỏ vào) ---------- */
@@ -378,8 +394,8 @@ main section > .subhead { margin: -6px 0 14px; color: var(--gold); font-weight: 
   .mirror h1, .mirror .reflect { animation: none; background-position: 43% 0; }
   .site-header nav, .menu-btn span, .nav-backdrop { transition: none !important; }
   .btn:hover, #start-btn:hover, #game-btn:hover { transform: none !important; }
-  .game-hit { animation: none; }
-  .game-hit::after { display: none; }
+  .game-hit .game-cam { animation: none; }
+  .game-hit .game-live::after { display: none; }
 }
 
 /* ---------- Màn hình lớn ---------- */
@@ -412,6 +428,16 @@ main section > .subhead { margin: -6px 0 14px; color: var(--gold); font-weight: 
   #dung-thu { margin-inline: calc(50% - min(50vw - 24px, 640px)); }
   .demo-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 40px; align-items: center; }
   #camera-box { margin: 0; }
+
+  /* Game: camera bên trái, điểm, đề, thanh thời gian và nút bên phải, canh giữa theo chiều dọc */
+  .game-card {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto auto auto 1fr;
+    grid-template-areas: "cam ." "cam stats" "cam stage" "cam meters" "cam btn" "cam .";
+    column-gap: 48px; row-gap: 22px;
+  }
+  .game-live { max-width: none; }
+  .game-target { font-size: 1.8rem; }
 }
 
 @media (min-width: 768px) {

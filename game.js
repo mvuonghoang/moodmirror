@@ -17,7 +17,6 @@
 // Bọc trong một hàm để biến của game không trùng tên với biến của ui.js (các file dùng chung phạm vi toàn cục)
 (() => {
   const GAME_CLASSES = ["Ngủ", "Bình thường", "Ngáp"];
-  const GAME_EMOJI = { "Ngủ": "😴", "Bình thường": "😐", "Ngáp": "🥱" };
   const GAME_HINT = {
     "Ngủ": "Mắt lim dim gần nhắm, đầu hơi gục",
     "Bình thường": "Mặt thả lỏng, mắt mở, nhìn thẳng",
@@ -37,29 +36,30 @@
       </div>
 
       <div class="game-stage">
-        <div class="game-emoji" aria-hidden="true">🎯</div>
         <p class="game-target" id="game-target" aria-live="polite">Làm đúng biểu cảm AI ra đề trong 5 giây</p>
         <p class="game-hint" id="game-hint">Giữ đúng 1 giây để ghi điểm. Hết giờ mà chưa làm đúng là thua.</p>
-        <div class="game-meter" aria-hidden="true">
-          <span class="game-meter-label">Thời gian</span>
-          <span class="game-track"><span class="game-fill game-time"></span></span>
-        </div>
-        <div class="game-meter" aria-hidden="true">
-          <span class="game-meter-label">Giữ đúng</span>
-          <span class="game-track"><span class="game-fill game-hold"></span></span>
-        </div>
       </div>
 
       <div class="game-live">
-        <canvas class="game-cam" width="96" height="96" aria-hidden="true"></canvas>
-        <p>AI đang thấy<br><strong id="game-seen">Chưa bật camera</strong></p>
+        <canvas class="game-cam" width="480" height="480" aria-hidden="true"></canvas>
+        <p class="game-seen">AI đang thấy: <strong id="game-seen">Chưa bật camera</strong></p>
+      </div>
+
+      <div class="game-meters" aria-hidden="true">
+        <div class="game-meter">
+          <span class="game-meter-label">Thời gian</span>
+          <span class="game-track"><span class="game-fill game-time"></span></span>
+        </div>
+        <div class="game-meter">
+          <span class="game-meter-label">Giữ đúng</span>
+          <span class="game-track"><span class="game-fill game-hold"></span></span>
+        </div>
       </div>
 
       <button id="game-btn" type="button">Bật camera và chơi</button>
     </div>`;
 
   const card = gameArea.querySelector(".game-card");
-  const elEmoji = gameArea.querySelector(".game-emoji");
   const elTarget = document.getElementById("game-target");
   const elHint = document.getElementById("game-hint");
   const elScore = document.getElementById("game-score");
@@ -93,7 +93,7 @@
     const r = e.detail;
     if (r.noFace) elSeen.textContent = "Không thấy khuôn mặt";
     else if (!r.confident) elSeen.textContent = "Chưa chắc…";
-    else elSeen.textContent = GAME_EMOJI[r.label] + " " + r.label + " " + Math.round(r.probability * 100) + "%";
+    else elSeen.textContent = r.label + " " + Math.round(r.probability * 100) + "%";
   });
 
   window.addEventListener("mm:ready", () => {
@@ -114,8 +114,14 @@
     elHint.textContent = "Xem lý do ở phần Trải nghiệm phía trên rồi thử lại.";
   });
 
-  // Khung camera nhỏ trong game: chép hình từ khung camera ở phần Trải nghiệm,
+  // Khung camera trong game: chép hình từ khung camera ở phần Trải nghiệm,
   // để khi chơi trên điện thoại vẫn thấy mặt mình mà không phải cuộn lên.
+  // Chưa bật camera thì hiện dòng chữ chờ.
+  camCtx.fillStyle = "#9a9aa3";
+  camCtx.font = "500 22px 'Be Vietnam Pro', system-ui, sans-serif";
+  camCtx.textAlign = "center";
+  camCtx.fillText("Camera sẽ hiện ở đây", camCanvas.width / 2, camCanvas.height / 2);
+
   function drawCam() {
     const src = document.querySelector("#camera-box canvas");
     if (src && src.width) {
@@ -160,7 +166,6 @@
     roundStart = performance.now();
     correctSince = null;
 
-    elEmoji.textContent = GAME_EMOJI[target];
     elTarget.textContent = "Làm mặt: " + target;
     elHint.textContent = GAME_HINT[target];
     setState("playing");
@@ -222,7 +227,6 @@
       elBest.textContent = best;
     }
 
-    elEmoji.textContent = newBest ? "🏆" : "⏰";
     elTarget.textContent = "Hết giờ! Bạn được " + score + " điểm";
     elHint.textContent = newBest
       ? "Kỷ lục mới! Thử phá tiếp nhé."
