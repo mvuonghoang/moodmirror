@@ -117,7 +117,7 @@ function updateBars(all) {
 // Lấy từ bộ thử 24 ảnh chạy trên bản 2 (ngày 10/12/2026), chi tiết trong bảng tự thử.
 // Ảnh gốc nằm trong Drive: Test/<tên thành viên>/TC-xx.
 const AI_SAI = [
-  { tinhHuong: "Cầm đồ vật màu xanh trước camera (TC-24)", doan: "Ngủ 100%", thucTe: "Không có khuôn mặt", lyDo: "Lớp nonface chỉ có 42 ảnh, phần lớn là tường và phòng trống, nên vật cầm tay gần camera vẫn bị xếp vào một biểu cảm." },
+  { tinhHuong: "Cầm đồ vật màu xanh trước camera (TC-24)", doan: "Ngủ 100%", thucTe: "Không có khuôn mặt", lyDo: "Lớp nonface chỉ có 42 ảnh, chủ yếu là tường trống và tay cầm điện thoại, nên một đồ vật khác đưa sát camera vẫn bị xếp vào một biểu cảm." },
   { tinhHuong: "Mặt bình thường, chụp từ dưới lên (TC-16)", doan: "Ngáp 100%", thucTe: "Bình thường", lyDo: "Góc thấp làm cằm và lỗ mũi chiếm nhiều khung hình, giống lúc ngửa đầu ngáp. Ảnh train hầu hết chụp thẳng mặt." },
   { tinhHuong: "Nhắm mắt ngủ trong phòng tối (TC-11)", doan: "Ngáp 100%", thucTe: "Ngủ", lyDo: "Thiếu sáng làm mặt mờ, vùng tối quanh miệng dễ bị hiểu là miệng đang mở. Ảnh train ít ảnh chụp tối." },
   { tinhHuong: "Nhắm mắt ngủ, đầu thẳng (TC-14)", doan: "Bình thường 99%", thucTe: "Ngủ", lyDo: "Mắt nhắm là chi tiết nhỏ. Ảnh Ngủ khi train thường cúi hoặc nghiêng đầu, nên mặt thẳng bị coi là bình thường." },
