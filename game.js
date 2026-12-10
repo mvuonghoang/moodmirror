@@ -22,6 +22,8 @@
     "Bình thường": "Mặt thả lỏng, mắt mở, nhìn thẳng",
     "Ngáp": "Há to miệng như đang ngáp",
   };
+  // Mỗi biểu cảm một màu cho từ trong đề (màu nằm trong style.css, .game-word[data-cls])
+  const GAME_COLOR_KEY = { "Ngủ": "ngu", "Bình thường": "binh-thuong", "Ngáp": "ngap" };
   const GAME_SECONDS = 5;   // thời gian cho mỗi đề
   const HOLD_SECONDS = 1;   // phải giữ đúng bao lâu mới được điểm
   const BEST_KEY = "moodmirror-best";
@@ -162,7 +164,13 @@
     roundStart = performance.now();
     correctSince = null;
 
-    elTarget.textContent = "Làm mặt: " + target;
+    // chỉ tô màu đúng từ biểu cảm, dùng textContent để chữ không bị hiểu thành HTML
+    const word = document.createElement("span");
+    word.className = "game-word";
+    word.dataset.cls = GAME_COLOR_KEY[target];
+    word.textContent = target;
+    elTarget.textContent = "Làm mặt: ";
+    elTarget.append(word);
     elHint.textContent = GAME_HINT[target];
     setState("playing");
   }
