@@ -9,11 +9,11 @@
    "mm:loading"     {}                       đang tải model/camera
    "mm:ready"       {}                       camera và model sẵn sàng
    "mm:prediction"  {
-       label:       "Buồn ngủ",              lớp cao nhất
+       label:       "Ngủ",              lớp cao nhất
        probability: 0.93,                    từ 0 đến 1
        confident:   true,                    false nếu dưới CONFIDENCE_THRESHOLD
        noFace:      false,                   true nếu AI thấy không có khuôn mặt (lớp nonface)
-       all: [{ className: "Buồn ngủ", probability: 0.93 }, ...]   cả 3 lớp
+       all: [{ className: "Ngủ", probability: 0.93 }, ...]   cả 3 lớp
    }
    "mm:error"       { code, message }        code: "camera-denied" | "model-failed" | "unknown"
 
@@ -23,11 +23,11 @@
 
 // Hai phiên bản model (link kết thúc bằng dấu /)
 //   v1: 3 lớp bình thường, ngáp, ngủ
-//   v2: thêm lớp nonface và thêm dữ liệu, sửa lỗi bản 1 nhận nhầm khi không có mặt
+//   v2: thêm lớp nonface (không có khuôn mặt) và thêm ảnh của Trinh, sửa lỗi bản 1 nhận nhầm vật lạ thành biểu cảm
 // Mặc định dùng v2. Muốn chạy lại bộ thử với bản 1 thì mở trang với ?v=1
 const MODELS = {
   v1: "https://teachablemachine.withgoogle.com/models/r2G0A_Fv6/",
-  v2: "https://teachablemachine.withgoogle.com/models/-TO1ljzt0/",
+  v2: "models/v2/", // train lại ngày 10/12/2026: thêm ảnh của Trinh; trước đó là https://teachablemachine.withgoogle.com/models/-TO1ljzt0/
 };
 const MODEL_VERSION = new URLSearchParams(location.search).get("v") === "1" ? "v1" : "v2";
 const MODEL_URL = MODELS[MODEL_VERSION];
@@ -41,6 +41,7 @@ const CAMERA_SIZE = 400;
 let model = null;
 let webcam = null;
 let running = false;
+let starting = false; // đang tải model/camera: chặn bấm Bắt đầu 2 lần (nút ở Trải nghiệm và nút trong game)
 
 // Làm mượt: lấy trung bình vài khung hình gần nhất
 const SMOOTH_FRAMES = 5;
@@ -48,9 +49,9 @@ const history = [];
 
 // Chuẩn hoá tên 3 lớp biểu cảm chính
 const LABEL_MAP = {
-  "buồn ngủ": "Buồn ngủ",
-  "ngủ gật": "Buồn ngủ",
-  "ngủ": "Buồn ngủ",
+  "buồn ngủ": "Ngủ",
+  "ngủ gật": "Ngủ",
+  "ngủ": "Ngủ",
   "bình thường": "Bình thường",
   "ngáp": "Ngáp",
 };
@@ -78,7 +79,16 @@ function emit(name, detail = {}) {
 }
 
 async function startAI() {
-  if (running) return;
+  if (running || starting) return;
+  starting = true;
+  try {
+    await setupAI();
+  } finally {
+    starting = false;
+  }
+}
+
+async function setupAI() {
   emit("mm:loading");
 
   if (!window.isSecureContext) {

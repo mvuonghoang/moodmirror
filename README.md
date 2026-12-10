@@ -1,6 +1,6 @@
 # MoodMirror
 
-AI nhìn khuôn mặt qua camera và cho biết bạn đang **Bình thường**, **Buồn ngủ** hay **Ngáp**, kèm tỉ lệ % cho từng trạng thái. Khi không có khuôn mặt trong khung hình, AI báo "Không thấy khuôn mặt" thay vì đoán bừa.
+AI nhìn khuôn mặt qua camera và cho biết bạn đang **Bình thường**, **Ngủ** hay **Ngáp**, kèm tỉ lệ % cho từng trạng thái. Khi không có khuôn mặt trong khung hình, AI báo "Không thấy khuôn mặt" thay vì đoán bừa.
 
 Đồ án 2, môn Nhập môn Công nghệ Thông tin (CSC00004), Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM.
 
@@ -16,16 +16,18 @@ Học sinh, sinh viên muốn biết mình đã buồn ngủ chưa khi học khu
 
 1. Mở trang, kéo tới phần **Trải nghiệm**, bấm **Bắt đầu** và cho phép dùng camera.
 2. Ngồi cách camera khoảng 40–60 cm, nhìn thẳng, đủ ánh sáng phía trước mặt.
-3. Làm biểu cảm: mặt thả lỏng (Bình thường), mắt lim dim (Buồn ngủ), há to miệng (Ngáp).
-4. Chơi mini game **Làm mặt theo đề**: AI ra đề một biểu cảm, bạn có 5 giây để làm đúng và giữ trong 1 giây để ghi điểm.
+3. Làm biểu cảm: mặt thả lỏng (Bình thường), mắt lim dim (Ngủ), há to miệng (Ngáp).
+4. Chơi mini game **Thử thách biểu cảm**: AI ra đề một biểu cảm, bạn có 5 giây để làm đúng và giữ trong 1 giây để ghi điểm.
 
 ## AI của nhóm
 
 | | Phiên bản 1 | Phiên bản 2 (đang dùng) |
 |---|---|---|
 | Lớp | bình thường, ngáp, ngủ | bình thường, ngủ gật, ngáp, nonface |
-| Đã sửa gì | | Thêm lớp `nonface` (không có khuôn mặt) và thêm dữ liệu cho lớp bình thường |
-| Link model | [r2G0A_Fv6](https://teachablemachine.withgoogle.com/models/r2G0A_Fv6/) | [-TO1ljzt0](https://teachablemachine.withgoogle.com/models/-TO1ljzt0/) |
+| Ảnh train | bình thường 98, ngáp 100, ngủ 100 | bình thường 197, ngủ gật 133, ngáp 135, nonface 42 |
+| Đã sửa gì | | Thêm lớp `nonface` (không có khuôn mặt), thêm ảnh cho cả 3 lớp (gồm ảnh của Trinh), train lại |
+| Kết quả bộ thử (24 ảnh) | 14/24 đúng, vật lạ 1/4 | 14/24 đúng, vật lạ 3/4 |
+| Model | [r2G0A_Fv6](https://teachablemachine.withgoogle.com/models/r2G0A_Fv6/) | thư mục [`models/v2`](models/v2) (train lại bằng thư viện Teachable Machine) |
 
 Mở trang với `?v=1` (https://mvuonghoang.github.io/moodmirror/?v=1) để chạy lại bộ thử bằng phiên bản 1.
 
@@ -46,7 +48,8 @@ Dưới 70% thì trang hiện "AI chưa chắc". Kết quả là trung bình c�
 | `style.css` | Giao diện cho điện thoại và máy tính |
 | `app.js` | Tải model, bật camera trước, dự đoán, ngưỡng tin cậy |
 | `ui.js` | Hiển thị kết quả (tên lớp, emoji, thanh %), menu, danh sách "AI sai khi nào?" |
-| `game.js` | Mini game "Làm mặt theo đề" |
+| `game.js` | Mini game "Thử thách biểu cảm" |
+| `models/v2/` | Model phiên bản 2 (`model.json`, `weights.bin`, `metadata.json`) |
 
 `app.js` phát sự kiện trên `window`, còn `ui.js` và `game.js` chỉ đọc:
 

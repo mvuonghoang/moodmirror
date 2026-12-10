@@ -17,7 +17,7 @@
        Cần thêm/đổi id thì báo Leader.
        ============================================================ -->
 
-  <!-- Hai khuôn mặt nằm trong 2 chữ "o" của tiêu đề: buồn ngủ và ngáp -->
+  <!-- Hai khuôn mặt nằm trong 2 chữ "o" của tiêu đề: ngủ và ngáp -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="face-ngu" viewBox="0 0 20 20" fill="none" stroke="#f2f0ea" stroke-width="2" stroke-linecap="round">
       <path d="M4.6 8.6q1.7 2.2 3.4 0M12 8.6q1.7 2.2 3.4 0"/>
@@ -70,7 +70,7 @@
         <div class="y">
           <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="rgba(232,184,106,.08)" stroke="rgba(232,184,106,.55)"/><g fill="none" stroke="#e8b86a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="18" r="7"/><circle cx="17.5" cy="17" r=".6"/><circle cx="22.5" cy="17" r=".6"/><path d="M17.3 20.2c1.5 1.4 3.9 1.4 5.4 0"/><path d="M12 29c2.2-2.2 5-3.2 8-3.2s5.8 1 8 3.2"/></g></svg>
           <h3>MoodMirror là gì?</h3>
-          <p>AI nhìn khuôn mặt qua camera và cho biết bạn đang <strong>Bình thường</strong>, <strong>Buồn ngủ</strong> hay <strong>Ngáp</strong>, kèm tỉ lệ % cho từng trạng thái.</p>
+          <p>AI nhìn khuôn mặt qua camera và cho biết bạn đang <strong>Bình thường</strong>, <strong>Ngủ</strong> hay <strong>Ngáp</strong>, kèm tỉ lệ % cho từng trạng thái.</p>
         </div>
         <div class="y">
           <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="rgba(232,184,106,.08)" stroke="rgba(232,184,106,.55)"/><g fill="none" stroke="#e8b86a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="12" width="16" height="16" rx="3"/><path d="M16 9v3M20 9v3M24 9v3M16 28v3M20 28v3M24 28v3M9 16h3M9 20h3M9 24h3M28 16h3M28 20h3M28 24h3"/></g></svg>
@@ -91,7 +91,7 @@
       <ol class="steps">
         <li><h3>Bật camera</h3><p>Kéo xuống phần Trải nghiệm, bấm “Bắt đầu” và chọn Cho phép khi trình duyệt hỏi quyền dùng camera.</p></li>
         <li><h3>Đặt khuôn mặt</h3><p>Ngồi cách camera khoảng 40–60 cm (một cánh tay), nhìn thẳng, để cả khuôn mặt nằm giữa khung và chỉ một người trong hình.</p></li>
-        <li><h3>Làm biểu cảm</h3><p><strong>Bình thường:</strong> mặt thả lỏng, mắt mở. <strong>Buồn ngủ:</strong> mắt lim dim gần nhắm, đầu hơi gục. <strong>Ngáp:</strong> há to miệng như đang ngáp. Giữ mỗi biểu cảm 1–2 giây để AI kịp đoán.</p></li>
+        <li><h3>Làm biểu cảm</h3><p><strong>Bình thường:</strong> mặt thả lỏng, mắt mở. <strong>Ngủ:</strong> mắt lim dim gần nhắm, đầu hơi gục. <strong>Ngáp:</strong> há to miệng như đang ngáp. Giữ mỗi biểu cảm 1–2 giây để AI kịp đoán.</p></li>
       </ol>
       <div class="notes">
         <p class="note"><strong>Mẹo để AI đoán đúng:</strong> Đèn chiếu từ phía trước mặt, không ngồi ngược sáng. Không che miệng hay mắt bằng tay, khẩu trang. Làm biểu cảm rõ ràng. Khi AI hiện “AI chưa chắc” nghĩa là không lớp nào vượt 70%, hãy làm biểu cảm rõ hơn hoặc lại gần camera.</p>
@@ -122,7 +122,7 @@
 
     <!-- PHẦN 3b: GAME (Người 4 đổ nội dung vào #game-area qua game.js) -->
     <section id="game-section">
-      <h2>Làm mặt theo đề</h2>
+      <h2>Thử thách biểu cảm</h2>
       <div id="game-area"></div>
     </section>
 
@@ -130,7 +130,6 @@
     <section id="ai-sai">
       <h2>Giới hạn AI</h2>
       <p class="subhead">AI sai khi nào?</p>
-      <!-- TODO: ít nhất 3 trường hợp thật, mỗi trường hợp gồm: ảnh chụp màn hình, mô tả, lý do đoán -->
       <ul id="ai-sai-list"></ul>
     </section>
 
@@ -141,7 +140,7 @@
         <li><h3>Trần Ngọc Mỹ Trinh</h3><p class="role">Nhóm trưởng, giao diện và trải nghiệm</p><p>Điều phối nhóm, thiết kế giao diện, viết trang web (index.html, style.css, ui.js) và nội dung giới thiệu, hướng dẫn.</p></li>
         <li><h3>Nguyễn Kim Thủy</h3><p class="role">Lõi AI, mô hình và nhận diện biểu cảm</p><p>Huấn luyện mô hình bằng Teachable Machine, viết app.js: tải mô hình, bật camera, dự đoán và ngưỡng tin cậy.</p></li>
         <li><h3>Đinh Trần Nguyên Phong</h3><p class="role">Dữ liệu và đánh giá</p><p>Định nghĩa 3 biểu cảm, điều phối thu dữ liệu, chạy bộ thử và tổng hợp các trường hợp AI đoán sai.</p></li>
-        <li><h3>Trần Lê Minh Trí</h3><p class="role">Mini game và truyền thông</p><p>Viết trò chơi “Làm mặt theo đề” (game.js), README, poster A1 và nhật ký sử dụng AI của nhóm.</p></li>
+        <li><h3>Trần Lê Minh Trí</h3><p class="role">Mini game và truyền thông</p><p>Viết trò chơi “Thử thách biểu cảm” (game.js), README, poster A1 và nhật ký sử dụng AI của nhóm.</p></li>
       </ul>
     </section>
 

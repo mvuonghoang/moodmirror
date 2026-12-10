@@ -6,7 +6,7 @@
 // Tên lớp phải KHỚP CHÍNH XÁC với tên lớp trong Teachable Machine.
 // Nếu Người 2 đổi tên lớp thì sửa ở đây.
 const CLASS_STYLE = {
-  "Buồn ngủ":    { emoji: "😴", color: "var(--c-buon-ngu)" },
+  "Ngủ":         { emoji: "😴", color: "var(--c-buon-ngu)" },
   "Bình thường": { emoji: "😐", color: "var(--c-binh-thuong)" },
   "Ngáp":        { emoji: "🥱", color: "var(--c-ngap)" },
 };
@@ -114,9 +114,15 @@ function updateBars(all) {
 //   doan:      AI đoán là gì
 //   thucTe:    biểu cảm thật là gì
 //   lyDo:      vì sao nhóm nghĩ AI đoán sai
-// Ảnh các lần sai nằm trong Drive: Test/Phong/lỗi (TC-13 đến TC-18).
+// Lấy từ bộ thử 24 ảnh chạy trên bản 2 (ngày 10/12/2026), chi tiết trong bảng tự thử.
+// Ảnh gốc nằm trong Drive: Test/<tên thành viên>/TC-xx.
 const AI_SAI = [
-  // { tinhHuong: "Phòng tối, chỉ có đèn màn hình", doan: "Buồn ngủ", thucTe: "Bình thường", lyDo: "Thiếu sáng nên mắt trông như đang nhắm" },
+  { tinhHuong: "Cầm đồ vật màu xanh trước camera (TC-24)", doan: "Ngủ 100%", thucTe: "Không có khuôn mặt", lyDo: "Lớp nonface chỉ có 42 ảnh, phần lớn là tường và phòng trống, nên vật cầm tay gần camera vẫn bị xếp vào một biểu cảm." },
+  { tinhHuong: "Mặt bình thường, chụp từ dưới lên (TC-16)", doan: "Ngáp 100%", thucTe: "Bình thường", lyDo: "Góc thấp làm cằm và lỗ mũi chiếm nhiều khung hình, giống lúc ngửa đầu ngáp. Ảnh train hầu hết chụp thẳng mặt." },
+  { tinhHuong: "Nhắm mắt ngủ trong phòng tối (TC-11)", doan: "Ngáp 100%", thucTe: "Ngủ", lyDo: "Thiếu sáng làm mặt mờ, vùng tối quanh miệng dễ bị hiểu là miệng đang mở. Ảnh train ít ảnh chụp tối." },
+  { tinhHuong: "Nhắm mắt ngủ, đầu thẳng (TC-14)", doan: "Bình thường 99%", thucTe: "Ngủ", lyDo: "Mắt nhắm là chi tiết nhỏ. Ảnh Ngủ khi train thường cúi hoặc nghiêng đầu, nên mặt thẳng bị coi là bình thường." },
+  { tinhHuong: "Ngáp nhưng ngồi xa camera (TC-15)", doan: "Bình thường 80%", thucTe: "Ngáp", lyDo: "Ngồi xa thì miệng chỉ còn vài điểm ảnh sau khi thu về 224×224, AI không thấy rõ miệng đang mở." },
+  { tinhHuong: "Nhắm mắt dưới đèn vàng, đội nón (TC-17)", doan: "Ngáp 89%", thucTe: "Ngủ", lyDo: "Nón che nửa trên mặt và ánh đèn vàng làm màu da khác hẳn ảnh train, AI dựa vào phần còn lại nên đoán sai." },
 ];
 
 function renderAiSai() {
