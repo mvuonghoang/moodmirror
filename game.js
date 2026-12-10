@@ -130,8 +130,44 @@
   }
   requestAnimationFrame(drawCam);
 
+  // ---------- Âm thanh ----------
+  // Tạo tiếng bằng Web Audio nên không cần file âm thanh.
+  // Điện thoại (nhất là iPhone) chỉ cho phát tiếng sau khi người dùng chạm, nên mở âm thanh ngay lúc bấm nút.
+  let audio = null;
+  function unlockAudio() {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!audio) audio = new Ctx();
+    if (audio.state === "suspended") audio.resume();
+  }
+  // phát lần lượt các nốt: [tần số Hz, lúc bắt đầu (giây), độ dài (giây)]
+  function playNotes(notes, type, volume) {
+    if (!audio || audio.state !== "running") return;
+    const t0 = audio.currentTime + 0.02;
+    for (const [freq, at, dur] of notes) {
+      const osc = audio.createOscillator();
+      const gain = audio.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      // vào nhanh, tắt dần để không bị tiếng "tách"
+      gain.gain.setValueAtTime(0.0001, t0 + at);
+      gain.gain.exponentialRampToValueAtTime(volume, t0 + at + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + at + dur);
+      osc.connect(gain);
+      gain.connect(audio.destination);
+      osc.start(t0 + at);
+      osc.stop(t0 + at + dur + 0.02);
+    }
+  }
+  // làm đúng: hai nốt đi lên, ngắn và vui
+  const soundCorrect = () => playNotes([[880, 0, 0.12], [1318.5, 0.09, 0.22]], "sine", 0.25);
+  // hết thử thách: ba nốt đi xuống; phá kỷ lục thì bốn nốt đi lên
+  const soundOver = () => playNotes([[784, 0, 0.18], [659.3, 0.16, 0.18], [523.3, 0.32, 0.4]], "triangle", 0.3);
+  const soundBest = () => playNotes([[523.3, 0, 0.14], [659.3, 0.12, 0.14], [784, 0.24, 0.14], [1046.5, 0.36, 0.45]], "triangle", 0.3);
+
   // ---------- Luật chơi ----------
   elBtn.addEventListener("click", () => {
+    unlockAudio();
     if (window.MoodMirror.latest) {
       startGame();
       return;
@@ -210,6 +246,7 @@
     score += 1;
     elScore.textContent = score;
     elHold.style.transform = "scaleX(0)";
+    soundCorrect();
     // hiệu ứng "+1": gỡ class rồi gắn lại để chạy lại animation
     card.classList.remove("game-hit");
     void card.offsetWidth;
@@ -230,6 +267,8 @@
       localStorage.setItem(BEST_KEY, String(best));
       elBest.textContent = best;
     }
+    if (newBest) soundBest();
+    else soundOver();
 
     elTarget.textContent = "Hết giờ! Bạn được " + score + " điểm";
     elHint.textContent = newBest
