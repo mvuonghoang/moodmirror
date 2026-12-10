@@ -2,100 +2,233 @@
    FILE NÀY DO: NGƯỜI 4 (mini game "Làm mặt theo đề")
    Chỉ ĐỌC kết quả từ app.js qua sự kiện "mm:prediction"
    hoặc window.MoodMirror.latest. KHÔNG tự gọi model.
-   Chỉ đổ nội dung vào #game-area.
-   Cần thêm style thì viết class bắt đầu bằng "game-" vào style.css
-   (báo Leader).
+   Chỉ đổ nội dung vào #game-area. Style nằm trong style.css, class bắt đầu bằng "game-".
+
+   Luật chơi: AI ra đề một biểu cảm, người chơi có 5 giây để làm đúng.
+   Giữ đúng biểu cảm 1 giây thì được 1 điểm và sang đề mới. Hết 5 giây mà chưa đúng thì thua.
 
    Dữ liệu nhận được từ "mm:prediction" (e.detail):
      label       tên lớp cao nhất, ví dụ "Ngủ"
      probability từ 0 đến 1
      confident   true/false
+     noFace      true nếu không thấy khuôn mặt
    ============================================================ */
 
-const GAME_CLASSES = ["Ngủ", "Bình thường", "Ngáp"];
-const GAME_SECONDS = 5;
+// Bọc trong một hàm để biến của game không trùng tên với biến của ui.js (các file dùng chung phạm vi toàn cục)
+(() => {
+  const GAME_CLASSES = ["Ngủ", "Bình thường", "Ngáp"];
+  const GAME_EMOJI = { "Ngủ": "😴", "Bình thường": "😐", "Ngáp": "🥱" };
+  const GAME_HINT = {
+    "Ngủ": "Mắt lim dim gần nhắm, đầu hơi gục",
+    "Bình thường": "Mặt thả lỏng, mắt mở, nhìn thẳng",
+    "Ngáp": "Há to miệng như đang ngáp",
+  };
+  const GAME_SECONDS = 5;   // thời gian cho mỗi đề
+  const HOLD_SECONDS = 1;   // phải giữ đúng bao lâu mới được điểm
+  const BEST_KEY = "moodmirror-best";
 
-const gameArea = document.getElementById("game-area");
+  const gameArea = document.getElementById("game-area");
 
-let score = 0;
-let target = null;
-let timeLeft = 0;
-let timerId = null;
-let playing = false;
-let lastPrediction = null;
-let correctTime = null;
+  gameArea.innerHTML = `
+    <div class="game-card" data-state="idle">
+      <div class="game-stats">
+        <p>Điểm <strong id="game-score">0</strong></p>
+        <p>Kỷ lục <strong id="game-best">0</strong></p>
+      </div>
 
-gameArea.innerHTML =
-  '<p id="game-target"></p>' +
-  '<p id="game-timer"></p>' +
-  '<p id="game-score"></p>' +
-  '<button id="game-btn" type="button">Chơi</button>';
+      <div class="game-stage">
+        <div class="game-emoji" aria-hidden="true">🎯</div>
+        <p class="game-target" id="game-target" aria-live="polite">Làm đúng biểu cảm AI ra đề trong 5 giây</p>
+        <p class="game-hint" id="game-hint">Giữ đúng 1 giây để ghi điểm. Hết giờ mà chưa làm đúng là thua.</p>
+        <div class="game-meter" aria-hidden="true">
+          <span class="game-meter-label">Thời gian</span>
+          <span class="game-track"><span class="game-fill game-time"></span></span>
+        </div>
+        <div class="game-meter" aria-hidden="true">
+          <span class="game-meter-label">Giữ đúng</span>
+          <span class="game-track"><span class="game-fill game-hold"></span></span>
+        </div>
+      </div>
 
-const elTarget = document.getElementById("game-target");
-const elTimer = document.getElementById("game-timer");
-const elScore = document.getElementById("game-score");
-const elBtn = document.getElementById("game-btn");
+      <div class="game-live">
+        <canvas class="game-cam" width="96" height="96" aria-hidden="true"></canvas>
+        <p>AI đang thấy<br><strong id="game-seen">Chưa bật camera</strong></p>
+      </div>
 
-window.addEventListener("mm:prediction", (e) => {
-  lastPrediction = e.detail;
-});
+      <button id="game-btn" type="button">Bật camera và chơi</button>
+    </div>`;
 
-elBtn.addEventListener("click", () => {
-  if (!window.MoodMirror.latest) {
-    elTarget.textContent = "Hãy bấm Bắt đầu ở phần Trải nghiệm để bật camera trước.";
-    return;
+  const card = gameArea.querySelector(".game-card");
+  const elEmoji = gameArea.querySelector(".game-emoji");
+  const elTarget = document.getElementById("game-target");
+  const elHint = document.getElementById("game-hint");
+  const elScore = document.getElementById("game-score");
+  const elBest = document.getElementById("game-best");
+  const elSeen = document.getElementById("game-seen");
+  const elTime = gameArea.querySelector(".game-time");
+  const elHold = gameArea.querySelector(".game-hold");
+  const elBtn = document.getElementById("game-btn");
+  const camCanvas = gameArea.querySelector(".game-cam");
+  const camCtx = camCanvas.getContext("2d");
+
+  let score = 0;
+  let best = Number(localStorage.getItem(BEST_KEY)) || 0;
+  let target = null;
+  let roundStart = 0;
+  let correctSince = null;
+  let playing = false;
+  let timerId = null;
+  let waitingCamera = false;
+  let lastPrediction = null;
+
+  elBest.textContent = best;
+
+  function setState(state) {
+    card.dataset.state = state;
   }
-  score = 0;
-  nextRound();
-});
 
-function nextRound() {
-  playing = true;
-  target = GAME_CLASSES[Math.floor(Math.random() * GAME_CLASSES.length)];
-  timeLeft = GAME_SECONDS; 
-  correctTime = null;
-   
-  elTarget.textContent = "Làm mặt: " + target;
-  elScore.textContent = "Điểm: " + score;
-  elBtn.disabled = true;
+  // ---------- Đọc kết quả từ app.js ----------
+  window.addEventListener("mm:prediction", (e) => {
+    lastPrediction = e.detail;
+    const r = e.detail;
+    if (r.noFace) elSeen.textContent = "Không thấy khuôn mặt";
+    else if (!r.confident) elSeen.textContent = "Chưa chắc…";
+    else elSeen.textContent = GAME_EMOJI[r.label] + " " + r.label + " " + Math.round(r.probability * 100) + "%";
+  });
 
-  clearInterval(timerId);
-  timerId = setInterval(tick, 200);
-}
-
-function tick() {
-  timeLeft -= 0.2;
-  elTimer.textContent = "Còn " + Math.max(0, timeLeft).toFixed(1) + " giây";
-
-  if (lastPrediction && lastPrediction.confident && lastPrediction.label === target) {
-
-    if (correctTime === null) {
-      correctTime = Date.now();
+  window.addEventListener("mm:ready", () => {
+    elBtn.textContent = "Chơi";
+    elBtn.disabled = false;
+    if (waitingCamera) {
+      waitingCamera = false;
+      startGame();
     }
+  });
 
-    if (Date.now() - correctTime >= 1000) {
-      score += 1;
-      elScore.textContent = "Điểm: " + score;
-      nextRound();
+  window.addEventListener("mm:error", () => {
+    if (!waitingCamera) return;
+    waitingCamera = false;
+    elBtn.disabled = false;
+    elBtn.textContent = "Bật camera và chơi";
+    elTarget.textContent = "Không bật được camera";
+    elHint.textContent = "Xem lý do ở phần Trải nghiệm phía trên rồi thử lại.";
+  });
+
+  // Khung camera nhỏ trong game: chép hình từ khung camera ở phần Trải nghiệm,
+  // để khi chơi trên điện thoại vẫn thấy mặt mình mà không phải cuộn lên.
+  function drawCam() {
+    const src = document.querySelector("#camera-box canvas");
+    if (src && src.width) {
+      const s = Math.min(src.width, src.height);
+      camCtx.drawImage(src, (src.width - s) / 2, (src.height - s) / 2, s, s, 0, 0, camCanvas.width, camCanvas.height);
+    }
+    requestAnimationFrame(drawCam);
+  }
+  requestAnimationFrame(drawCam);
+
+  // ---------- Luật chơi ----------
+  elBtn.addEventListener("click", () => {
+    if (window.MoodMirror.latest) {
+      startGame();
       return;
     }
+    // Chưa bật camera: bật luôn từ game, khi camera sẵn sàng thì vào chơi
+    waitingCamera = true;
+    elBtn.disabled = true;
+    elBtn.textContent = "Đang bật camera…";
+    elTarget.textContent = "Đang tải AI và bật camera";
+    elHint.textContent = "Trình duyệt sẽ hỏi quyền dùng camera, hãy bấm Cho phép.";
+    window.MoodMirror.start();
+  });
 
-  } else {
-    correctTime = null;
+  function startGame() {
+    score = 0;
+    elScore.textContent = score;
+    playing = true;
+    elBtn.hidden = true;
+    nextRound();
+    // setInterval thay vì requestAnimationFrame: trình duyệt có thể làm chậm requestAnimationFrame
+    // (máy yếu, tab bị che) khiến game không kịp nhận ra người chơi đã giữ đúng 1 giây
+    clearInterval(timerId);
+    timerId = setInterval(tick, 50);
   }
 
-  if (timeLeft <= 0) {
-    endGame();
+  function nextRound() {
+    // đề mới luôn khác đề vừa rồi
+    const choices = GAME_CLASSES.filter((c) => c !== target);
+    target = choices[Math.floor(Math.random() * choices.length)];
+    roundStart = performance.now();
+    correctSince = null;
+
+    elEmoji.textContent = GAME_EMOJI[target];
+    elTarget.textContent = "Làm mặt: " + target;
+    elHint.textContent = GAME_HINT[target];
+    setState("playing");
   }
-}
 
+  function tick() {
+    if (!playing) return;
+    const now = performance.now();
 
-function endGame() {
-  clearInterval(timerId);
-  playing = false;
-  elBtn.disabled = false;
-  elBtn.textContent = "Chơi lại";
-  elTarget.textContent = "Hết giờ! Bạn được " + score + " điểm.";
-  elTimer.textContent = "";
-  // TODO (Người 4): ghi lại các lần AI hiểu sai để làm tư liệu cho "AI sai khi nào?"
-}
+    const elapsed = (now - roundStart) / 1000;
+    const left = Math.max(0, GAME_SECONDS - elapsed);
+    elTime.style.transform = "scaleX(" + left / GAME_SECONDS + ")";
+    card.classList.toggle("game-hurry", left < 1.5);
+
+    const p = lastPrediction;
+    const isCorrect = p && p.confident && !p.noFace && p.label === target;
+    if (isCorrect) {
+      if (correctSince === null) correctSince = now;
+      const held = (now - correctSince) / 1000;
+      elHold.style.transform = "scaleX(" + Math.min(1, held / HOLD_SECONDS) + ")";
+      setState("holding");
+      if (held >= HOLD_SECONDS) {
+        win();
+        return;
+      }
+    } else {
+      correctSince = null;
+      elHold.style.transform = "scaleX(0)";
+      setState("playing");
+    }
+
+    if (left <= 0) {
+      endGame();
+    }
+  }
+
+  function win() {
+    score += 1;
+    elScore.textContent = score;
+    elHold.style.transform = "scaleX(0)";
+    // hiệu ứng "+1": gỡ class rồi gắn lại để chạy lại animation
+    card.classList.remove("game-hit");
+    void card.offsetWidth;
+    card.classList.add("game-hit");
+    nextRound();
+  }
+
+  function endGame() {
+    playing = false;
+    clearInterval(timerId);
+    card.classList.remove("game-hurry");
+    elTime.style.transform = "scaleX(0)";
+    elHold.style.transform = "scaleX(0)";
+
+    const newBest = score > best;
+    if (newBest) {
+      best = score;
+      localStorage.setItem(BEST_KEY, String(best));
+      elBest.textContent = best;
+    }
+
+    elEmoji.textContent = newBest ? "🏆" : "⏰";
+    elTarget.textContent = "Hết giờ! Bạn được " + score + " điểm";
+    elHint.textContent = newBest
+      ? "Kỷ lục mới! Thử phá tiếp nhé."
+      : "Đề cuối là \"" + target + "\". Kỷ lục hiện tại: " + best + " điểm.";
+    setState("over");
+    elBtn.hidden = false;
+    elBtn.textContent = "Chơi lại";
+  }
+})();
