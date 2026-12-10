@@ -30,11 +30,6 @@
 
   gameArea.innerHTML = `
     <div class="game-card" data-state="idle">
-      <div class="game-stats">
-        <p>Điểm <strong id="game-score">0</strong></p>
-        <p>Kỷ lục <strong id="game-best">0</strong></p>
-      </div>
-
       <div class="game-stage">
         <p class="game-target" id="game-target" aria-live="polite">Làm đúng biểu cảm AI ra đề trong 5 giây</p>
         <p class="game-hint" id="game-hint">Giữ đúng 1 giây để ghi điểm. Hết giờ mà chưa làm đúng là thua.</p>
@@ -42,6 +37,10 @@
 
       <div class="game-live">
         <canvas class="game-cam" width="480" height="480" aria-hidden="true"></canvas>
+        <div class="game-stats">
+          <p>Điểm <strong id="game-score">0</strong></p>
+          <p>Kỷ lục <strong id="game-best">0</strong></p>
+        </div>
         <p class="game-seen">AI đang thấy: <strong id="game-seen">Chưa bật camera</strong></p>
       </div>
 

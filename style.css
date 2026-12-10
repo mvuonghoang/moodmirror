@@ -289,17 +289,24 @@ main section > .subhead { margin: -6px 0 14px; color: var(--gold); font-weight: 
 .game-card {
   position: relative;
   display: grid; gap: 20px;
-  grid-template-areas: "stats" "stage" "cam" "meters" "btn";
+  grid-template-areas: "stage" "cam" "meters" "btn";
 }
-.game-stats { grid-area: stats; }
 .game-stage { grid-area: stage; }
 .game-live { grid-area: cam; }
 .game-meters { grid-area: meters; }
 #game-btn { grid-area: btn; }
 
-.game-stats { display: flex; gap: 28px; font-size: .9em; color: var(--muted); }
-.game-stats p { margin: 0; }
-.game-stats strong { margin-left: 6px; color: var(--ink); font-size: 1.3em; font-variant-numeric: tabular-nums; }
+/* Điểm và Kỷ lục nằm đè ở hai góc trên của khung camera */
+.game-stats {
+  position: absolute; top: 12px; left: 12px; right: 12px;
+  display: flex; justify-content: space-between; gap: 10px; pointer-events: none;
+}
+.game-stats p {
+  margin: 0; padding: 4px 14px; border-radius: 999px;
+  background: rgba(0, 0, 0, .66); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  color: #c9c8cf; font-size: .88em;
+}
+.game-stats strong { margin-left: 6px; color: var(--ink); font-size: 1.25em; font-variant-numeric: tabular-nums; }
 
 .game-stage { display: grid; gap: 8px; }
 .game-target { margin: 0; font-size: 1.45rem; font-weight: 700; line-height: 1.3; text-wrap: balance; }
@@ -432,8 +439,8 @@ main section > .subhead { margin: -6px 0 14px; color: var(--gold); font-weight: 
   /* Game: camera bên trái, điểm, đề, thanh thời gian và nút bên phải, canh giữa theo chiều dọc */
   .game-card {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    grid-template-rows: 1fr auto auto auto auto 1fr;
-    grid-template-areas: "cam ." "cam stats" "cam stage" "cam meters" "cam btn" "cam .";
+    grid-template-rows: 1fr auto auto auto 1fr;
+    grid-template-areas: "cam ." "cam stage" "cam meters" "cam btn" "cam .";
     column-gap: 48px; row-gap: 22px;
   }
   .game-live { max-width: none; }
