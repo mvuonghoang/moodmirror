@@ -24,8 +24,10 @@ Học sinh, sinh viên muốn biết mình đã buồn ngủ chưa khi học khu
 | | Phiên bản 1 | Phiên bản 2 (đang dùng) |
 |---|---|---|
 | Lớp | bình thường, ngáp, ngủ | bình thường, ngủ gật, ngáp, nonface |
-| Đã sửa gì | | Thêm lớp `nonface` (không có khuôn mặt) và thêm dữ liệu cho lớp bình thường |
-| Link model | [r2G0A_Fv6](https://teachablemachine.withgoogle.com/models/r2G0A_Fv6/) | [-TO1ljzt0](https://teachablemachine.withgoogle.com/models/-TO1ljzt0/) |
+| Ảnh train | bình thường 98, ngáp 100, ngủ 100 | bình thường 197, ngủ gật 133, ngáp 135, nonface 42 |
+| Đã sửa gì | | Thêm lớp `nonface` (không có khuôn mặt), thêm ảnh cho cả 3 lớp (gồm ảnh của Trinh), train lại |
+| Kết quả bộ thử (24 ảnh) | 14/24 đúng, vật lạ 1/4 | 14/24 đúng, vật lạ 3/4 |
+| Model | [r2G0A_Fv6](https://teachablemachine.withgoogle.com/models/r2G0A_Fv6/) | thư mục [`models/v2`](models/v2) (train lại bằng thư viện Teachable Machine) |
 
 Mở trang với `?v=1` (https://mvuonghoang.github.io/moodmirror/?v=1) để chạy lại bộ thử bằng phiên bản 1.
 
@@ -47,6 +49,7 @@ Dưới 70% thì trang hiện "AI chưa chắc". Kết quả là trung bình c�
 | `app.js` | Tải model, bật camera trước, dự đoán, ngưỡng tin cậy |
 | `ui.js` | Hiển thị kết quả (tên lớp, emoji, thanh %), menu, danh sách "AI sai khi nào?" |
 | `game.js` | Mini game "Thử thách biểu cảm" |
+| `models/v2/` | Model phiên bản 2 (`model.json`, `weights.bin`, `metadata.json`) |
 
 `app.js` phát sự kiện trên `window`, còn `ui.js` và `game.js` chỉ đọc:
 
