@@ -27,7 +27,7 @@
 // Mặc định dùng v2. Muốn chạy lại bộ thử với bản 1 thì mở trang với ?v=1
 const MODELS = {
   v1: "https://teachablemachine.withgoogle.com/models/r2G0A_Fv6/",
-  v2: "models/v2/", // train lại ngày 10/12/2026: thêm ảnh của Trinh; trước đó là https://teachablemachine.withgoogle.com/models/-TO1ljzt0/
+  v2: "https://teachablemachine.withgoogle.com/models/-TO1ljzt0/", // train lại ngày 13/12/2026, bổ sung ảnh Internet; bản ngày 10/12 còn ở models/v2/
 };
 const MODEL_VERSION = new URLSearchParams(location.search).get("v") === "1" ? "v1" : "v2";
 const MODEL_URL = MODELS[MODEL_VERSION];
