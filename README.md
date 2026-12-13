@@ -25,7 +25,7 @@ Học sinh, sinh viên muốn biết mình đã buồn ngủ chưa khi học khu
 | Ảnh tự thu | bình thường 98, ngáp 100, ngủ 100 | bình thường 197, ngủ gật 133, ngáp 135, nonface 42 |
 | Ảnh bổ sung từ Internet | không có | bình thường 2500, ngủ gật 2493, ngáp 2503, nonface 2502 |
 | Đã sửa gì | | Thêm lớp `nonface`, thêm ảnh tự thu (gồm ảnh của Trinh), bổ sung ảnh từ Internet rồi train lại |
-| Kết quả bộ thử (24 ảnh) | 14/24 đúng, vật lạ 1/4 | 22/24 đúng |
+| Kết quả bộ thử (24 ảnh) | 14/24 đúng, vật lạ 1/4 | 21/24 đúng, vật lạ 3/4 |
 | Model | [r2G0A_Fv6](https://teachablemachine.withgoogle.com/models/r2G0A_Fv6/) | [-TO1ljzt0](https://teachablemachine.withgoogle.com/models/-TO1ljzt0/) |
 
 Bộ thử 24 ảnh được giữ riêng, không đưa vào train.
