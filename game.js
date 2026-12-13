@@ -8,7 +8,7 @@
    Giữ đúng biểu cảm 1 giây thì được 1 điểm và sang đề mới. Hết 5 giây mà chưa đúng thì thua.
 
    Dữ liệu nhận được từ "mm:prediction" (e.detail):
-     label       tên lớp cao nhất, ví dụ "Ngủ"
+     label       tên lớp cao nhất, ví dụ "Buồn ngủ"
      probability từ 0 đến 1
      confident   true/false
      noFace      true nếu không thấy khuôn mặt
@@ -16,14 +16,14 @@
 
 // Bọc trong một hàm để biến của game không trùng tên với biến của ui.js (các file dùng chung phạm vi toàn cục)
 (() => {
-  const GAME_CLASSES = ["Ngủ", "Bình thường", "Ngáp"];
+  const GAME_CLASSES = ["Buồn ngủ", "Bình thường", "Ngáp"];
   const GAME_HINT = {
-    "Ngủ": "Mắt lim dim gần nhắm, đầu hơi gục",
+    "Buồn ngủ": "Mắt lim dim gần nhắm, đầu hơi gục",
     "Bình thường": "Mặt thả lỏng, mắt mở, nhìn thẳng",
     "Ngáp": "Há to miệng như đang ngáp",
   };
   // Mỗi biểu cảm một màu cho từ trong đề (màu nằm trong style.css, .game-word[data-cls])
-  const GAME_COLOR_KEY = { "Ngủ": "ngu", "Bình thường": "binh-thuong", "Ngáp": "ngap" };
+  const GAME_COLOR_KEY = { "Buồn ngủ": "ngu", "Bình thường": "binh-thuong", "Ngáp": "ngap" };
   const GAME_SECONDS = 5;   // thời gian cho mỗi đề
   const HOLD_SECONDS = 1;   // phải giữ đúng bao lâu mới được điểm
   const BEST_KEY = "moodmirror-best";

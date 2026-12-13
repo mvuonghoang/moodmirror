@@ -9,11 +9,11 @@
    "mm:loading"     {}                       đang tải model/camera
    "mm:ready"       {}                       camera và model sẵn sàng
    "mm:prediction"  {
-       label:       "Ngủ",              lớp cao nhất
+       label:       "Buồn ngủ",              lớp cao nhất
        probability: 0.93,                    từ 0 đến 1
        confident:   true,                    false nếu dưới CONFIDENCE_THRESHOLD
        noFace:      false,                   true nếu AI thấy không có khuôn mặt (lớp nonface)
-       all: [{ className: "Ngủ", probability: 0.93 }, ...]   cả 3 lớp
+       all: [{ className: "Buồn ngủ", probability: 0.93 }, ...]   cả 3 lớp
    }
    "mm:error"       { code, message }        code: "camera-denied" | "model-failed" | "unknown"
 
@@ -49,9 +49,9 @@ const history = [];
 
 // Chuẩn hoá tên 3 lớp biểu cảm chính
 const LABEL_MAP = {
-  "buồn ngủ": "Ngủ",
-  "ngủ gật": "Ngủ",
-  "ngủ": "Ngủ",
+  "buồn ngủ": "Buồn ngủ",
+  "ngủ gật": "Buồn ngủ",
+  "ngủ": "Buồn ngủ",
   "bình thường": "Bình thường",
   "ngáp": "Ngáp",
 };

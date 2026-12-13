@@ -6,7 +6,7 @@
 // Tên lớp phải KHỚP CHÍNH XÁC với tên lớp trong Teachable Machine.
 // Nếu Người 2 đổi tên lớp thì sửa ở đây.
 const CLASS_STYLE = {
-  "Ngủ":         { emoji: "😴", color: "var(--c-buon-ngu)" },
+  "Buồn ngủ":         { emoji: "😴", color: "var(--c-buon-ngu)" },
   "Bình thường": { emoji: "😐", color: "var(--c-binh-thuong)" },
   "Ngáp":        { emoji: "🥱", color: "var(--c-ngap)" },
 };
@@ -117,9 +117,9 @@ function updateBars(all) {
 // Lấy từ bộ thử 24 ảnh chạy trên bản 2 (ngày 13/12/2026), chi tiết trong bảng tự thử.
 // Ảnh gốc nằm trong Drive: Test Set/<tên thành viên>/TC-xx.
 const AI_SAI = [
-  { tinhHuong: "Nhắm mắt ngủ nghiêng đầu sang bên trái", doan: "Ngáp/Bình thường 50%", thucTe: "Ngủ", lyDo: "Nghiêng đầu sang bên trái làm trục mắt và miệng lệch so với phần lớn ảnh Ngủ trong tập train, khiến mô hình phân vân giữa Ngáp và Bình thường thay vì chốt lớp Ngủ." },
-  { tinhHuong: "Nhắm mắt ngủ, đầu thẳng", doan: "Bình thường 99%", thucTe: "Ngủ", lyDo: "Mắt nhắm là chi tiết nhỏ. Ảnh Ngủ khi train thường cúi hoặc nghiêng đầu, nên mặt thẳng bị coi là bình thường." },
-  { tinhHuong: "Bàn tay nắm lại", doan: "Ngủ 99%", thucTe: "Không thấy khuôn mặt", lyDo: "Khung hình không có mặt người nhưng các nếp gấp và vùng tối trên bàn tay nắm lại dễ bị mô hình hiểu nhầm thành đặc trưng của lớp Ngủ do dữ liệu nonface chưa đủ đa dạng." }
+  { tinhHuong: "Nhắm mắt ngủ nghiêng đầu sang bên trái", doan: "Ngáp/Bình thường 50%", thucTe: "Buồn ngủ", lyDo: "Nghiêng đầu sang bên trái làm trục mắt và miệng lệch so với phần lớn ảnh Buồn ngủ trong tập train, khiến mô hình phân vân giữa Ngáp và Bình thường thay vì chốt lớp Buồn ngủ." },
+  { tinhHuong: "Nhắm mắt ngủ, đầu thẳng", doan: "Bình thường 99%", thucTe: "Buồn ngủ", lyDo: "Mắt nhắm là chi tiết nhỏ. Ảnh Buồn ngủ khi train thường cúi hoặc nghiêng đầu, nên mặt thẳng bị coi là bình thường." },
+  { tinhHuong: "Bàn tay nắm lại", doan: "Buồn ngủ 99%", thucTe: "Không thấy khuôn mặt", lyDo: "Khung hình không có mặt người nhưng các nếp gấp và vùng tối trên bàn tay nắm lại dễ bị mô hình hiểu nhầm thành đặc trưng của lớp Buồn ngủ do dữ liệu nonface chưa đủ đa dạng." }
 ];
 
 function renderAiSai() {
