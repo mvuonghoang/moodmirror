@@ -2,11 +2,9 @@
 
 AI nhìn khuôn mặt qua camera và cho biết bạn đang **Bình thường**, **Ngủ** hay **Ngáp**, kèm tỉ lệ % cho từng trạng thái. Khi không có khuôn mặt trong khung hình, AI báo "Không thấy khuôn mặt" thay vì đoán bừa.
 
-Đồ án 2, môn Nhập môn Công nghệ Thông tin (CSC00004), Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM.
-
 **Dùng thử:** https://mvuonghoang.github.io/moodmirror/ (mở bằng điện thoại hoặc máy tính có camera)
 
-**Bảng tự thử:** _(dán link Google Sheets vào đây)_
+**Bảng tự thử:** [Google Sheets](https://docs.google.com/spreadsheets/d/1L-alY4WMA8HYAqqrJwd7AZQ2nqZeN0jAhrc3N5ruD5M/edit?gid=0#gid=0)
 
 ## Dành cho ai
 
@@ -24,10 +22,21 @@ Học sinh, sinh viên muốn biết mình đã buồn ngủ chưa khi học khu
 | | Phiên bản 1 | Phiên bản 2 (đang dùng) |
 |---|---|---|
 | Lớp | bình thường, ngáp, ngủ | bình thường, ngủ gật, ngáp, nonface |
-| Ảnh train | bình thường 98, ngáp 100, ngủ 100 | bình thường 197, ngủ gật 133, ngáp 135, nonface 42 |
-| Đã sửa gì | | Thêm lớp `nonface` (không có khuôn mặt), thêm ảnh cho cả 3 lớp (gồm ảnh của Trinh), train lại |
-| Kết quả bộ thử (24 ảnh) | 14/24 đúng, vật lạ 1/4 | 14/24 đúng, vật lạ 3/4 |
-| Model | [r2G0A_Fv6](https://teachablemachine.withgoogle.com/models/r2G0A_Fv6/) | thư mục [`models/v2`](models/v2) (train lại bằng thư viện Teachable Machine) |
+| Ảnh tự thu | bình thường 98, ngáp 100, ngủ 100 | bình thường 197, ngủ gật 133, ngáp 135, nonface 42 |
+| Ảnh bổ sung từ Internet | không có | bình thường [SỐ], ngủ gật [SỐ], ngáp [SỐ], nonface [SỐ] |
+| Đã sửa gì | | Thêm lớp `nonface`, thêm ảnh tự thu (gồm ảnh của Trinh), bổ sung ảnh từ Internet rồi train lại |
+| Kết quả bộ thử (24 ảnh) | 14/24 đúng, vật lạ 1/4 | [SỐ]/24 đúng, vật lạ [SỐ]/4 |
+| Model | [r2G0A_Fv6](https://teachablemachine.withgoogle.com/models/r2G0A_Fv6/) | thư mục [`models/v2`](models/v2) |
+
+Bộ thử 24 ảnh được giữ riêng, không đưa vào train.
+
+### Dữ liệu bổ sung từ Internet
+
+Dùng cho mục đích học tập:
+
+- [Driver Drowsiness Dataset (DDD)](https://www.kaggle.com/datasets/ismailnasri20/driver-drowsiness-dataset-ddd): ngủ gật, bình thường
+- [YawDD](https://ieee-dataport.org/open-access/yawdd-yawning-detection-dataset) (Abtahi và cộng sự, 2014), tải qua [bản sao trên Kaggle](https://www.kaggle.com/datasets/enider/yawdd-dataset): ngáp, bình thường
+- [COIL-100](http://www1.cs.columbia.edu/CAVE/software/softlib/coil-100.php) (Columbia University): nonface
 
 Mở trang với `?v=1` (https://mvuonghoang.github.io/moodmirror/?v=1) để chạy lại bộ thử bằng phiên bản 1.
 
@@ -61,10 +70,10 @@ Dưới 70% thì trang hiện "AI chưa chắc". Kết quả là trung bình c�
 
 | Thành viên | Phụ trách |
 |---|---|
-| Trần Ngọc Mỹ Trinh (nhóm trưởng) | Giao diện, `index.html`, `style.css`, `ui.js`, nội dung trang |
-| Nguyễn Kim Thủy | Huấn luyện model, `app.js` |
-| Đinh Trần Nguyên Phong | Dữ liệu, bộ thử, các trường hợp AI sai |
-| Trần Lê Minh Trí | Mini game `game.js`, README, poster |
+| Trần Ngọc Mỹ Trinh (nhóm trưởng) | Giao diện, `index.html`, `style.css`, `ui.js`, Nội dung trang, Dữ liệu, Bộ thử, Poster |
+| Nguyễn Kim Thủy | Huấn luyện model, `app.js`, Dữ liệu, Bộ thử, Poster |
+| Đinh Trần Nguyên Phong | Dữ liệu, Bộ thử, Các trường hợp AI sai, Poster, README |
+| Trần Lê Minh Trí | Mini game `game.js`, README, poster, Dữ liệu, Bộ thử |
 
 ## Quyền riêng tư
 
