@@ -23,10 +23,10 @@ Học sinh, sinh viên muốn biết mình đã buồn ngủ chưa khi học khu
 |---|---|---|
 | Lớp | bình thường, ngáp, ngủ | bình thường, ngủ gật, ngáp, nonface |
 | Ảnh tự thu | bình thường 98, ngáp 100, ngủ 100 | bình thường 197, ngủ gật 133, ngáp 135, nonface 42 |
-| Ảnh bổ sung từ Internet | không có | bình thường [SỐ], ngủ gật [SỐ], ngáp [SỐ], nonface [SỐ] |
+| Ảnh bổ sung từ Internet | không có | bình thường 2500, ngủ gật 2493, ngáp 2503, nonface 2502 |
 | Đã sửa gì | | Thêm lớp `nonface`, thêm ảnh tự thu (gồm ảnh của Trinh), bổ sung ảnh từ Internet rồi train lại |
-| Kết quả bộ thử (24 ảnh) | 14/24 đúng, vật lạ 1/4 | [SỐ]/24 đúng, vật lạ [SỐ]/4 |
-| Model | [r2G0A_Fv6](https://teachablemachine.withgoogle.com/models/r2G0A_Fv6/) | thư mục [`models/v2`](models/v2) |
+| Kết quả bộ thử (24 ảnh) | 14/24 đúng, vật lạ 1/4 | 22/24 đúng |
+| Model | [r2G0A_Fv6](https://teachablemachine.withgoogle.com/models/r2G0A_Fv6/) | [-TO1ljzt0](https://teachablemachine.withgoogle.com/models/-TO1ljzt0/) |
 
 Bộ thử 24 ảnh được giữ riêng, không đưa vào train.
 
@@ -58,7 +58,7 @@ Dưới 70% thì trang hiện "AI chưa chắc". Kết quả là trung bình c�
 | `app.js` | Tải model, bật camera trước, dự đoán, ngưỡng tin cậy |
 | `ui.js` | Hiển thị kết quả (tên lớp, emoji, thanh %), menu, danh sách "AI sai khi nào?" |
 | `game.js` | Mini game "Thử thách biểu cảm" |
-| `models/v2/` | Model phiên bản 2 (`model.json`, `weights.bin`, `metadata.json`) |
+| `models/v2/` | Bản phiên bản 2 cũ ngày 10/12 (`model.json`, `weights.bin`, `metadata.json`), giữ để dự phòng |
 
 `app.js` phát sự kiện trên `window`, còn `ui.js` và `game.js` chỉ đọc:
 
@@ -70,7 +70,7 @@ Dưới 70% thì trang hiện "AI chưa chắc". Kết quả là trung bình c�
 
 | Thành viên | Phụ trách |
 |---|---|
-| Trần Ngọc Mỹ Trinh (nhóm trưởng) | Giao diện, `index.html`, `style.css`, `ui.js`, Nội dung trang, Dữ liệu, Bộ thử, Poster |
+| Trần Ngọc Mỹ Trinh (nhóm trưởng) | Giao diện, `index.html`, `style.css`, `ui.js`, Nội dung trang, Dữ liệu, Bộ thử, Poster, README |
 | Nguyễn Kim Thủy | Huấn luyện model, `app.js`, Dữ liệu, Bộ thử, Poster |
 | Đinh Trần Nguyên Phong | Dữ liệu, Bộ thử, Các trường hợp AI sai, Poster, README |
 | Trần Lê Minh Trí | Mini game `game.js`, README, poster, Dữ liệu, Bộ thử |
