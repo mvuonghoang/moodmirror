@@ -114,15 +114,12 @@ function updateBars(all) {
 //   doan:      AI đoán là gì
 //   thucTe:    biểu cảm thật là gì
 //   lyDo:      vì sao nhóm nghĩ AI đoán sai
-// Lấy từ bộ thử 24 ảnh chạy trên bản 2 (ngày 10/12/2026), chi tiết trong bảng tự thử.
-// Ảnh gốc nằm trong Drive: Test/<tên thành viên>/TC-xx.
+// Lấy từ bộ thử 24 ảnh chạy trên bản 2 (ngày 13/12/2026), chi tiết trong bảng tự thử.
+// Ảnh gốc nằm trong Drive: Test Set/<tên thành viên>/TC-xx.
 const AI_SAI = [
-  { tinhHuong: "Cầm đồ vật màu xanh trước camera (TC-24)", doan: "Ngủ 100%", thucTe: "Không có khuôn mặt", lyDo: "Lớp nonface chỉ có 42 ảnh, chủ yếu là tường trống và tay cầm điện thoại, nên một đồ vật khác đưa sát camera vẫn bị xếp vào một biểu cảm." },
-  { tinhHuong: "Mặt bình thường, chụp từ dưới lên (TC-16)", doan: "Ngáp 100%", thucTe: "Bình thường", lyDo: "Góc thấp làm cằm và lỗ mũi chiếm nhiều khung hình, giống lúc ngửa đầu ngáp. Ảnh train hầu hết chụp thẳng mặt." },
-  { tinhHuong: "Nhắm mắt ngủ trong phòng tối (TC-11)", doan: "Ngáp 100%", thucTe: "Ngủ", lyDo: "Thiếu sáng làm mặt mờ, vùng tối quanh miệng dễ bị hiểu là miệng đang mở. Ảnh train ít ảnh chụp tối." },
+  { tinhHuong: "Nhắm mắt ngủ nghiêng đầu sang bên trái (TC-5)", doan: "Ngáp/Bình thường 50%", thucTe: "Ngủ", lyDo: "Nghiêng đầu sang bên trái làm trục mắt và miệng lệch so với phần lớn ảnh Ngủ trong tập train, khiến mô hình phân vân giữa Ngáp và Bình thường thay vì chốt lớp Ngủ." },
   { tinhHuong: "Nhắm mắt ngủ, đầu thẳng (TC-14)", doan: "Bình thường 99%", thucTe: "Ngủ", lyDo: "Mắt nhắm là chi tiết nhỏ. Ảnh Ngủ khi train thường cúi hoặc nghiêng đầu, nên mặt thẳng bị coi là bình thường." },
-  { tinhHuong: "Ngáp nhưng ngồi xa camera (TC-15)", doan: "Bình thường 80%", thucTe: "Ngáp", lyDo: "Ngồi xa thì miệng chỉ còn vài điểm ảnh sau khi thu về 224×224, AI không thấy rõ miệng đang mở." },
-  { tinhHuong: "Nhắm mắt dưới đèn vàng, đội nón (TC-17)", doan: "Ngáp 89%", thucTe: "Ngủ", lyDo: "Nón che nửa trên mặt và ánh đèn vàng làm màu da khác hẳn ảnh train, AI dựa vào phần còn lại nên đoán sai." },
+  { tinhHuong: "Bàn tay nắm lại (TC-18)", doan: "Ngủ 99%", thucTe: "Không thấy khuôn mặt", lyDo: "Khung hình không có mặt người nhưng các nếp gấp và vùng tối trên bàn tay nắm lại dễ bị mô hình hiểu nhầm thành đặc trưng của lớp Ngủ do dữ liệu nonface chưa đủ đa dạng." }
 ];
 
 function renderAiSai() {
